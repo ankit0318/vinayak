@@ -9,6 +9,7 @@ for(const url of urls){
  assert.equal((html.match(/<h1>/g)||[]).length,1,url)
  assert.ok(html.includes('rel="canonical" href="'+url+'"'))
  assert.ok(!html.includes('2025'))
+ assert.ok(html.includes('<span class="tagline">A complete oral care center</span>'))
  const menu=html.match(/<div id="categories" hidden>([\s\S]*?)<\/nav>/)[1]
  assert.match(menu, /href="\/services\/dental-implants\/">Dental Implants<\/a>/)
  assert.match(menu, /href="\/services\/root-canal-treatment\/">Root Canal Treatment<\/a>/)
@@ -38,6 +39,13 @@ console.log('Passed: '+urls.length+' unique pages, metadata, internal links, ass
 const home=readFileSync('dist/index.html','utf8')
 assert.match(home, /Dr\. Himani Kaushik<\/h3><p>Co-Founder &amp; Dentist<\/p>/)
 assert.ok(readFileSync('dist/about-us/index.html','utf8').includes('We started our dental clinic in Bhiwani to make affordable, personalised quality dental care accessible to local families.'))
+assert.ok(home.includes('<h3>Comprehensive oral care from childhood</h3>'))
+for (const html of [home,readFileSync('dist/reviews/index.html','utf8')]) {
+  const captions = [...html.matchAll(/<figcaption><span class="review-initials" aria-hidden="true">([A-Z]+)<\/span>([^<]+)<\/figcaption>/g)]
+  assert.deepEqual(captions.map(m=>m.slice(1)),[
+    ['AS','Ankit Sharma'],['MS','Mamta Sharma'],['MK','Mukesh Kumar'],['SS','Sushila Sharma']
+  ])
+}
 const serviceGrid=home.match(/<section id="services"[^>]*>([\s\S]*?)<\/section>/)[1]
 assert.doesNotMatch(serviceGrid,/data-slider|class="track"/)
 const cards = [...serviceGrid.matchAll(/<a class="feature" href="([^"]+)"><img src="([^"]+)"[^>]*loading="lazy" alt="[^"]+"><h3>([^<]+)<\/h3><\/a>/g)]

@@ -30,7 +30,7 @@ const serviceMenu = `<div id="categories" hidden>
   <div class="direct-care">${['dental-implants','root-canal-treatment'].map(key=>`<a href="${service(key)}">${t[key][1]}</a>`).join('')}</div>
   ${categories.map((name,i)=>`<a href="/services/#c${i}">${esc(name)}</a>`).join('')}
 </div>`
-const header=active=>`<a class="skip" href="#main">Skip to content</a><header><div class="wrap header">${logo}<nav id="nav" aria-label="Main">${Object.entries(nav).map(([k,v])=>{
+const header=active=>`<a class="skip" href="#main">Skip to content</a><header><div class="wrap header"><div class="brand">${logo}<span class="tagline">A complete oral care center</span></div><nav id="nav" aria-label="Main">${Object.entries(nav).map(([k,v])=>{
  const a=`<a href="${link(k)}" ${k===active?'aria-current="page"':''}>${v}</a>`
  return k==='services'?`<div class="nav-services">${a}<button aria-label="Treatment menu" aria-controls="categories" aria-expanded="false">${icon('down')}</button>${serviceMenu}</div>`:a
 }).join('')}</nav><div class="top-actions">${book()}<button class="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button></div></div></header>`
@@ -94,12 +94,15 @@ const doctorCard = ([name, role, initials, slug], detailed) => {
 const team = (detailed = false) => `<section class="wrap section reveal${detailed?' biographies':portraitsReady?' portraits':''}" id="dentists">
 ${heading('Our dental team','Meet your <em>dentists</em>')}
 <div class="${detailed?'profiles':'pair'}">${doctors.map(doctor=>doctorCard(doctor,detailed)).join('')}</div></section>`
-const review=([name,body])=>`<figure class="review"><blockquote>${body}</blockquote><figcaption>${name}</figcaption></figure>`
+const review=([name,body])=>{
+  const initials = name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase()
+  return `<figure class="review"><blockquote>${esc(body)}</blockquote><figcaption><span class="review-initials" aria-hidden="true">${esc(initials)}</span>${esc(name)}</figcaption></figure>`
+}
 const controls=label=>`<div class="controls"><button aria-label="Previous ${label}" data-step="-1">${icon('left')}</button><button aria-label="Next ${label}" data-step="1">${icon('right')}</button></div>`
 const why=`<section class="tint"><div class="wrap section split reveal"><div class="framed">${photo('brushing')}</div><div>${heading('Why Vinayak Dental Care','Care for the <em>whole family</em>')}${[
  ['A plan that fits you','Our dentists explain your options, costs and next steps before you decide.'],
  ['Comfort at every visit','We use modern dental technology and work at your pace, with time for questions and breaks.'],
- ['Prevention from childhood','Gentle check-ups and hands-on brushing guidance help children build habits that last.']
+ ['Comprehensive oral care from childhood','Gentle check-ups and hands-on brushing guidance help children build habits that last.']
 ].map(([title,body])=>`<div class="reason">${icon('check')}<div><h3>${title}</h3><p>${body}</p></div></div>`).join('')}</div></div></section>`
 const hero=`<section class="hero" aria-label="Featured care">
 <div class="hero-art"><img fetchpriority="high" width="1817" height="866" src="/assets/family-dentistry.webp" alt="Woman smiling in the sunshine"></div>

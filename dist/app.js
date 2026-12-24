@@ -4,8 +4,11 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const motion = () => reduced.matches ? 'instant' : 'smooth'
 
 const menu = $('.menu')
-const treatments = $('.nav-services button')
+const serviceNav = $('.nav-services')
+const treatments = $('button',serviceNav)
+let closeDelay
 function expand(button, value) {
+  if (button === treatments) clearTimeout(closeDelay)
   button.setAttribute('aria-expanded', String(value))
   if (button === menu) $('#nav').classList.toggle('open', value)
   else $('#categories').hidden = !value
@@ -13,6 +16,19 @@ function expand(button, value) {
 for (const button of [menu, treatments]) {
   button.onclick = () => expand(button, button.getAttribute('aria-expanded') !== 'true')
 }
+// Treat the trigger and its dropdown as one hover target. Touch users tap the chevron.
+serviceNav.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') expand(treatments, true)
+})
+serviceNav.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'mouse') return
+  closeDelay = setTimeout(() => {
+    if (!serviceNav.querySelector(':focus-visible')) expand(treatments, false)
+  }, 160)
+})
+serviceNav.addEventListener('focusout', event => {
+  if (!serviceNav.contains(event.relatedTarget)) expand(treatments, false)
+})
 document.addEventListener('click', e => {
   if (!e.target.closest('.nav-services') || e.target.closest('a')) expand(treatments, false)
   if (!e.target.closest('header') || e.target.closest('a')) expand(menu, false)
