@@ -26,9 +26,13 @@ const book=(k='')=>`<a href="/contact-us/${k?'?service='+k:''}#appointment" clas
 const hours='Mon – Sat &nbsp; 9 AM – 7 PM<br>Sunday &nbsp;&nbsp;&nbsp; 10 AM – 5 PM'
 const heading=(eyebrow,h)=>`<div class="section-title"><span class="label">${eyebrow}</span><h2>${h}</h2></div>`
 const mark=(k,title,description)=>`<div class="info-item"><span class="symbol">${icon(k)}</span><div><h3>${title}</h3>${description}</div></div>`
+const serviceMenu = `<div id="categories" hidden>
+  <div class="direct-care">${['dental-implants','root-canal-treatment'].map(key=>`<a href="${service(key)}">${t[key][1]}</a>`).join('')}</div>
+  ${categories.map((name,i)=>`<a href="/services/#c${i}">${esc(name)}</a>`).join('')}
+</div>`
 const header=active=>`<a class="skip" href="#main">Skip to content</a><header><div class="wrap header">${logo}<nav id="nav" aria-label="Main">${Object.entries(nav).map(([k,v])=>{
  const a=`<a href="${link(k)}" ${k===active?'aria-current="page"':''}>${v}</a>`
- return k==='services'?`<div class="nav-services">${a}<button aria-label="Treatment menu" aria-controls="categories" aria-expanded="false">${icon('down')}</button><div id="categories" hidden>${categories.map((name,i)=>`<a href="/services/#c${i}">${name}</a>`).join('')}</div></div>`:a
+ return k==='services'?`<div class="nav-services">${a}<button aria-label="Treatment menu" aria-controls="categories" aria-expanded="false">${icon('down')}</button>${serviceMenu}</div>`:a
 }).join('')}</nav><div class="top-actions">${book()}<button class="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button></div></div></header>`
 const footer=`<footer><div class="wrap"><div class="foot-row">${logo}<div>${phone}<br><a href="mailto:${c.email}">${c.email}</a></div><div>${hours}</div></div><div class="foot-row"><span>© ${new Date().getFullYear()} Vinayak Dental Care, Bhiwani</span><div class="foot-links">${Object.entries(nav).slice(1).map(([k,v])=>`<a href="${link(k)}">${v}</a>`).join('')}</div></div></div></footer>`
 const appointment=`<form id="appointment" action="${wa}" method="get" ${ext}>
@@ -148,7 +152,7 @@ page('','Vinayak Dental Care | Family Dentist in Bhiwani, Haryana','Visit Vinaya
 `<section class="tint"><div class="wrap section reveal" data-slider><div class="row">${heading('Patient reviews','In their <em>own words</em>')}${controls('review')}</div><div class="track">${reviews.map(review).join('')}</div><a class="text-link" href="/reviews/">All patient reviews</a></div></section>`)
 const banner=(label,title,body)=>`<section class="banner"><div class="wrap"><span class="label">${label}</span><h1>${title}</h1><p>${body}</p></div></section>`
 page('about-us','About Our Dentists in Bhiwani | Vinayak Dental Care','Meet Dr. Rahul Vashisth and Dr. Himani Kaushik at Vinayak Dental Care, serving families in Bhiwani, Haryana since 2022.',
-banner('About us · Since 2022','Vinayak <em>Dental Care</em>','We opened our dental clinic in Bhiwani in 2022 to make affordable, personalised dental care accessible to local families.')+team(true)+
+banner('About us · Since 2022','Vinayak <em>Dental Care</em>','We started our dental clinic in Bhiwani to make affordable, personalised quality dental care accessible to local families.')+team(true)+
 `<section class="tint"><div class="wrap section pair"><div><h2>Our mission</h2><p>Provide compassionate dental and facial care with modern technology, ethical decisions and a focus on comfort, safety and lasting oral health.</p></div><div><h2>Our vision</h2><p>Become a trusted centre for dentistry and facial aesthetics in Bhiwani through clinical expertise, innovation and a commitment to patient satisfaction.</p></div></div></section>
 <section class="wrap section reveal">${heading('Our values','What guides <em>our care</em>')}<div class="grid">${[['Ethics','Honest advice, clear prices and treatment decisions made together.'],['Esthetics','Natural-looking results designed around your smile and facial features.'],['Excellence','Continuous learning, modern techniques and attention to the quality of every treatment.']].map(([v,p])=>`<div><h3>${v}</h3><p>${p}</p></div>`).join('')}</div></section>`)
 const schemaFor=k=>({'@type':'Service',name:t[k][1],description:t[k][3],url:c.url+service(k),areaServed:'Bhiwani, Haryana',provider:{'@id':business['@id']}})

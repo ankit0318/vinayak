@@ -3,12 +3,16 @@ import {strict as assert} from 'node:assert'
 import {clinic, treatments, doctors, biographies, portraitWidths} from './content.mjs'
 const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set(),descs=new Set(), linked=new Set()
-assert.equal(urls.length,30)
+assert.equal(urls.length,31)
 for(const url of urls){
  const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
  assert.equal((html.match(/<h1>/g)||[]).length,1,url)
  assert.ok(html.includes('rel="canonical" href="'+url+'"'))
  assert.ok(!html.includes('2025'))
+ const menu=html.match(/<div id="categories" hidden>([\s\S]*?)<\/nav>/)[1]
+ assert.match(menu, /href="\/services\/dental-implants\/">Dental Implants<\/a>/)
+ assert.match(menu, /href="\/services\/root-canal-treatment\/">Root Canal Treatment<\/a>/)
+ assert.ok(html.includes('<option value="mouth-ulcer-treatment">Mouth Ulcer Treatment</option>'))
  titles.add(html.match(/<title>(.*?)<\/title>/)[1])
  descs.add(html.match(/<meta name="description" content="([^"]+)"/)[1])
  const graph=JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1])['@graph']
@@ -32,6 +36,8 @@ assert.deepEqual(linked,new Set(urls))
 console.log('Passed: '+urls.length+' unique pages, metadata, internal links, assets, fragments, JSON-LD, sitemap coverage.')
 
 const home=readFileSync('dist/index.html','utf8')
+assert.match(home, /Dr\. Himani Kaushik<\/h3><p>Co-Founder &amp; Dentist<\/p>/)
+assert.ok(readFileSync('dist/about-us/index.html','utf8').includes('We started our dental clinic in Bhiwani to make affordable, personalised quality dental care accessible to local families.'))
 const serviceGrid=home.match(/<section id="services"[^>]*>([\s\S]*?)<\/section>/)[1]
 assert.doesNotMatch(serviceGrid,/data-slider|class="track"/)
 const cards = [...serviceGrid.matchAll(/<a class="feature" href="([^"]+)"><img src="([^"]+)"[^>]*loading="lazy" alt="[^"]+"><h3>([^<]+)<\/h3><\/a>/g)]
@@ -43,7 +49,9 @@ assert.deepEqual(cards.map(card=>card[3]), [
 assert.equal(new Set(cards.map(card=>card[2])).size,10)
 assert.match(serviceGrid,/href="\/services\/">All services<\/a>/)
 const catalog=readFileSync('dist/services/index.html','utf8')
-for (const key of Object.keys(treatments)) assert.ok(catalog.includes(`href="/services/${key}/"`))
+const serviceList=catalog.split('class="wrap section catalog"')[1].split('</main>')[0]
+assert.ok(serviceList.includes('<h3>Mouth Ulcer Treatment</h3>'))
+for (const key of Object.keys(treatments)) assert.ok(serviceList.includes(`href="/services/${key}/"`))
 for (const [i,keys] of [[2,['braces','clear-aligners']],[9,['dental-veneers','smile-makeover']]]) {
   const id=cards[i][1].split('#')[1]
   const section=catalog.split(`id="${id}"`)[1].split('</section>')[0]

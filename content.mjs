@@ -10,7 +10,7 @@ export const clinic = {
 export const portraitWidths = [384, 576, 768]
 export const doctors = [
   ['Dr. Rahul Vashisth','Founder & Dentist','RV','dr-rahul-vashisth'],
-  ['Dr. Himani Kaushik','Dentist','HK','dr-himani-kaushik']
+  ['Dr. Himani Kaushik','Co-Founder & Dentist','HK','dr-himani-kaushik']
 ]
 export const biographies = {
   'dr-rahul-vashisth': {
@@ -53,7 +53,7 @@ export const gallery = {
   'full-mouth-rehabilitation':'A smiling older adult',
   'wisdom-tooth':'A wisdom tooth held with dental forceps'
 }
-export const categories = ['Pediatric Dentistry','Restorative Dentistry','Cosmetic Dentistry','Orthodontics','Periodontics & Oral Surgery']
+export const categories = ['Pediatric Dentistry','Restorative Dentistry','Cosmetic Dentistry','Orthodontics','Periodontics & Oral Surgery','Oral Health']
 // Category, name, image, purpose, clinical discussion, visit preparation, related guide.
 export const treatments = {
  'pediatric-dentistry':[0,'Pediatric Dentistry','child',
@@ -119,7 +119,11 @@ export const treatments = {
  'minor-oral-surgery':[4,'Minor Oral Surgery','chair',
  'Plan a minor dental procedure with clear guidance on preparation and recovery.',
  'The dentist reviews your medical history, examines the area and explains the recommended procedure, pain control options and possible risks.',
- 'Tell us about allergies and medicines, including blood thinners. Do not stop prescribed medication without advice from your clinician.',4]
+ 'Tell us about allergies and medicines, including blood thinners. Do not stop prescribed medication without advice from your clinician.',4],
+ 'mouth-ulcer-treatment':[5,'Mouth Ulcer Treatment','tools',
+ 'Get painful, recurring or slow-healing mouth ulcers checked.',
+ 'Your dentist will examine the sore and check for irritation from a sharp tooth, braces or a denture. We’ll discuss ways to ease the pain and whether you need further tests or a referral.',
+ 'Note when the ulcer appeared and whether it has happened before. Most mouth ulcers heal within one to two weeks. If a sore lasts longer than three weeks, bleeds or becomes more painful, arrange a prompt dental or medical assessment.',4]
 }
 export const articles = [
  ['root-canal-signs','When do you need a root canal?','tools','Restorative care','root-canal-treatment',
