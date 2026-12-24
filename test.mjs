@@ -1,3 +1,4 @@
+import {clinicPhotos} from './gallery-photos.mjs'
 import {readFileSync, existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
 import {clinic, gallery, treatments, doctors, biographies, portraitWidths} from './content.mjs'
@@ -13,7 +14,9 @@ for(const url of urls){
  const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
  if (new URL(url).pathname==='/gallery/') {
    assert.ok(html.includes('src="/gallery/viewer.js"'))
-   for (const [,full,img] of html.matchAll(/data-full="([^"]+)".*?(<img [^>]+>)/g)) {
+   const tiles = [...html.matchAll(/data-full="([^"]+)".*?(<img [^>]+>)/g)]
+   assert.deepEqual(tiles.map(tile=>tile[1]),clinicPhotos.map(([id])=>'/gallery/photos/'+id+'.webp'))
+   for (const [,full,img] of tiles) {
      assert.ok(existsSync('dist'+full),full)
      assert.ok(img.includes('loading="lazy"') && img.includes(full.replace('.webp','-thumb.webp')))
      assert.ok(!html.includes('src="'+full+'"'))

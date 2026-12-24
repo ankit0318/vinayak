@@ -209,6 +209,7 @@ body:has(dialog[open]){overflow:hidden}
 .close{position:absolute;right:14px;top:14px;width:38px;height:38px;z-index:1}
 .clinic-photos{margin-bottom:clamp(36px,5vw,72px)}
 .clinic-photos img{aspect-ratio:4/3;object-position:center 30%;background:var(--pale)}
+.clinic-photos [data-full$="/dentists.webp"] img{object-position:center 10%}
 .gallery button{min-width:0;cursor:zoom-in;border-radius:22px}
 .gallery-note{margin:12px 0 26px}
 #viewer{padding:16px;max-width:530px}

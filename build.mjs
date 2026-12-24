@@ -198,7 +198,7 @@ const clinicTiles = clinicPhotos.map(([id,caption])=>{
   return `<button type="button" data-full="${url}.webp" aria-label="Enlarge image: ${esc(caption)}"><img loading="lazy" decoding="async" src="${url}-thumb.webp" alt="${esc(caption)}"></button>`
 }).join('')
 const galleryIntro = clinicTiles
-  ? banner('Gallery','Inside <em>Vinayak Dental Care</em>','Meet our dentists and take a look around the clinic in Bhiwani.')
+  ? banner('Gallery','Inside <em>Vinayak Dental Care</em>','An illustrated look at our dental team, reception and treatment rooms in Bhiwani.')
   : banner('Gallery','A closer look at <em>dental care</em>','These illustrative images introduce dental equipment and treatments. They do not show our actual clinic, staff or patients.')
 const illustrations = ['chair','brushing','tools','aligner','implant','toothbrush']
 page('gallery','Dental Care Gallery | Vinayak Dental Care Bhiwani',clinicTiles
