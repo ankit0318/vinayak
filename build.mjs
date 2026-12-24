@@ -164,8 +164,21 @@ ${heading('Our services','Explore our <em>treatments</em>')}
 page('','Vinayak Dental Care | Family Dentist in Bhiwani, Haryana','Visit Vinayak Dental Care in Bhiwani for family and child dentistry, root canal treatment, implants and clear aligners. Open seven days a week.',hero+services+why+team()+
 `<section class="tint"><div class="wrap section reveal" data-slider><div class="row">${heading('Patient reviews','In their <em>own words</em>')}${controls('review')}</div><div class="track">${reviews.map(review).join('')}</div><a class="text-link" href="/reviews/">All patient reviews</a></div></section>`)
 const banner=(label,title,body)=>`<section class="banner"><div class="wrap"><span class="label">${label}</span><h1>${title}</h1><p>${body}</p></div></section>`
+const aboutLabel='About us · Since 2022'
+const aboutTitle='Vinayak <em>Dental Care</em>'
+const aboutCopy='We started our dental clinic in Bhiwani to make affordable, personalised quality dental care accessible to local families.'
+const entranceWidths=[640,960,1280]
+const entrancePath=w=>`/assets/vinayak-entrance-${w}.webp`
+const aboutBanner=entranceWidths.every(w=>existsSync('dist'+entrancePath(w)))
+  ? `<section class="banner about-banner"><div class="wrap">
+    <div><span class="label">${aboutLabel}</span><h1>${aboutTitle}</h1><p>${aboutCopy}</p></div>
+    <img src="${entrancePath(960)}" srcset="${entranceWidths.map(w=>entrancePath(w)+' '+w+'w').join(', ')}"
+      sizes="(max-width: 730px) 89vw, min(41vw, 610px)" width="1280" height="960" fetchpriority="high"
+      alt="Vinayak Dental Hospital entrance in Bhiwani with signs in English and Hindi">
+  </div></section>`
+  : banner(aboutLabel,aboutTitle,aboutCopy)
 page('about-us','About Our Dentists in Bhiwani | Vinayak Dental Care','Meet Dr. Rahul Vashisth and Dr. Himani Kaushik at Vinayak Dental Care, serving families in Bhiwani, Haryana since 2022.',
-banner('About us · Since 2022','Vinayak <em>Dental Care</em>','We started our dental clinic in Bhiwani to make affordable, personalised quality dental care accessible to local families.')+team(true)+
+aboutBanner+team(true)+
 `<section class="tint"><div class="wrap section pair"><div><h2>Our mission</h2><p>Provide compassionate dental and facial care with modern technology, ethical decisions and a focus on comfort, safety and lasting oral health.</p></div><div><h2>Our vision</h2><p>Become a trusted centre for dentistry and facial aesthetics in Bhiwani through clinical expertise, innovation and a commitment to patient satisfaction.</p></div></div></section>
 <section class="wrap section reveal">${heading('Our values','What guides <em>our care</em>')}<div class="grid">${[['Ethics','Honest advice, clear prices and treatment decisions made together.'],['Esthetics','Natural-looking results designed around your smile and facial features.'],['Excellence','Continuous learning, modern techniques and attention to the quality of every treatment.']].map(([v,p])=>`<div><h3>${v}</h3><p>${p}</p></div>`).join('')}</div></section>`)
 const schemaFor=k=>({'@type':'Service',name:t[k][1],description:t[k][3],url:c.url+service(k),areaServed:'Bhiwani, Haryana',provider:{'@id':business['@id']}})
