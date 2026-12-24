@@ -129,6 +129,7 @@ ${mark('phone','Call Us',`${phone}<br><a href="mailto:${c.email}">${c.email}</a>
 const combinedCare = {
   'clear-aligners': {
     name: 'Braces and clear Aligners',
+    image: 'braces-and-clear-aligners',
     options: ['braces', 'clear-aligners'],
     description: 'Compare fixed braces and removable trays for straightening teeth.'
   },
@@ -147,7 +148,7 @@ function featureCard(key) {
   const [category,name,img] = t[key]
   const combined = combinedCare[key]
   const href = combined ? `/services/#c${category}` : service(key)
-  return `<a class="feature" href="${href}">${photo(img)}<h3>${esc(combined?.name ?? name)}</h3></a>`
+  return `<a class="feature" href="${href}">${photo(combined?.image ?? img)}<h3>${esc(combined?.name ?? name)}</h3></a>`
 }
 const services=`<section id="services" class="wrap section reveal">
 ${heading('Our services','Explore our <em>treatments</em>')}
@@ -165,7 +166,7 @@ const schemaFor=k=>({'@type':'Service',name:t[k][1],description:t[k][3],url:c.ur
 function catalogGroup(category,index) {
   const [primary, pair] = Object.entries(combinedCare).find(([key])=>t[key][0]===index) ?? []
   const combinedCard = pair ? `<article class="treatment combined-care">
-    ${photo(t[primary][2])}<div><h3>${pair.name}</h3><p>${pair.description}</p>
+    ${photo(pair.image ?? t[primary][2])}<div><h3>${pair.name}</h3><p>${pair.description}</p>
     <div class="care-options">${pair.options.map(k=>`<a href="${service(k)}">${t[k][1]}</a>`).join('')}</div></div>
   </article>` : ''
   const individualCards = entry.filter(([k,v])=>v[0]===index && !pair?.options.includes(k))

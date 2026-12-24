@@ -65,6 +65,7 @@ assert.deepEqual(cards.map(card=>card[3]), [
   'Wisdom Tooth Extraction','Dental Veneers and Smile Makeover'
 ])
 assert.equal(new Set(cards.map(card=>card[2])).size,10)
+assert.equal(cards[2][2],'/assets/braces-and-clear-aligners.webp')
 assert.match(serviceGrid,/href="\/services\/">All services<\/a>/)
 const catalog=readFileSync('dist/services/index.html','utf8')
 const serviceList=catalog.split('class="wrap section catalog"')[1].split('</main>')[0]
@@ -73,6 +74,7 @@ for (const key of Object.keys(treatments)) assert.ok(serviceList.includes(`href=
 for (const [i,keys] of [[2,['braces','clear-aligners']],[9,['dental-veneers','smile-makeover']]]) {
   const id=cards[i][1].split('#')[1]
   const section=catalog.split(`id="${id}"`)[1].split('</section>')[0]
+  assert.ok(section.includes('src="'+cards[i][2]+'"'))
   for(const key of keys) assert.ok(section.includes(`href="/services/${key}/"`))
 }
 assert.doesNotMatch(home,/Pause slideshow|class="rotation"/)
