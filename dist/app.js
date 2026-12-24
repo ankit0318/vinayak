@@ -30,28 +30,58 @@ document.addEventListener('keydown', e => {
 
 if ($('.hero')) {
   const slides = [
-    ['family-dentistry','Woman smiling in the sunshine','Your Smile,','Our Priority.',$('.intro p').textContent,'Explore Our Services','#services'],
-    ['child','A child smiling with her toothbrush','Little Smiles,','Gentle Care.','Help your child feel at ease with friendly check-ups and practical advice for healthy teeth.','Child Dentistry','/services/pediatric-dentistry/'],
-    ['adult','Man smiling outdoors','Healthy Teeth,','Lasting Smiles.','Explore your options for repairing damaged teeth and replacing missing ones.','Restorative Care','/services/#c1']
+    ['Your Smile,','Our Priority.','Explore Our Services','#services'],
+    ['Little Smiles,','Gentle Care.','Child Dentistry','/services/pediatric-dentistry/'],
+    ['Healthy Teeth,','Lasting Smiles.','Restorative Care','/services/#c1']
   ]
   const dots = $$('.dots button')
-  dots.forEach((button, index) => button.onclick = () => {
-    const [id, alt, title, accent, body, label, href] = slides[index]
-    const img = $('.hero-art img')
-    img.src = '/assets/' + id + '.webp'
-    img.alt = alt
-    $('.hero-art').classList.toggle('other', index !== 0)
+  const images = $$('.hero-art')
+  const summaries = $$('.summaries p')
+  const rotation = $('.rotation')
+  const slideDuration = 4000
+  let current = 0
+  let timer
+  let paused = reduced.matches
+  const actions = $('.hero .actions')
+
+  function schedule() {
+    clearTimeout(timer)
+    if (paused || document.hidden || actions.contains(document.activeElement) || $('#booking')?.open) return
+    timer = setTimeout(() => showSlide((current + 1) % slides.length), slideDuration)
+  }
+  function showSlide(index) {
+    current = index
+    const [title, accent, label, href] = slides[index]
     $('.intro h1').firstChild.textContent = title
     $('.intro em').textContent = accent
-    $('.intro p').textContent = body
     $('.explore').textContent = label
     $('.explore').href = href
-    dots.forEach(b => b.setAttribute('aria-pressed', String(b === button)))
+    dots.forEach((dot, i) => {
+      dot.setAttribute('aria-pressed', String(i === index))
+      images[i].setAttribute('aria-hidden', String(i !== index))
+      summaries[i].setAttribute('aria-hidden', String(i !== index))
+    })
     if (!reduced.matches) {
-      $('.intro').animate([{opacity:.15,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420})
-      img.animate([{opacity:.45},{opacity:1}],{duration:450})
+      $('.intro').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300})
     }
-  })
+    schedule()
+  }
+  function setPaused(value) {
+    paused = value
+    rotation.classList.toggle('paused', paused)
+    rotation.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow')
+    $('.intro').setAttribute('aria-live', paused ? 'polite' : 'off')
+    schedule()
+  }
+  dots.forEach((button, index) => button.onclick = () => showSlide(index))
+  rotation.hidden = false
+  rotation.onclick = () => setPaused(!paused)
+  reduced.addEventListener('change', () => { if (reduced.matches) setPaused(true) })
+  document.addEventListener('visibilitychange', schedule)
+  actions.addEventListener('focusin', schedule)
+  actions.addEventListener('focusout', () => queueMicrotask(schedule))
+  $('#booking').addEventListener('close', schedule)
+  setPaused(paused)
 }
 $$('[data-slider]').forEach(section => {
   const track = $('.track',section)

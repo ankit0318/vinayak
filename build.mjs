@@ -77,12 +77,19 @@ const why=`<section class="tint"><div class="wrap section split reveal"><div cla
 ].map(([title,body])=>`<div class="reason">${icon('check')}<div><h3>${title}</h3><p>${body}</p></div></div>`).join('')}</div></div></section>`
 const hero=`<section class="hero" aria-label="Featured care">
 <div class="hero-art"><img fetchpriority="high" width="1817" height="866" src="/assets/family-dentistry.webp" alt="Woman smiling in the sunshine"></div>
+<div class="hero-art other" aria-hidden="true"><img width="414" height="414" fetchpriority="low" src="/assets/child.webp" alt="A child smiling with her toothbrush"></div>
+<div class="hero-art other" aria-hidden="true"><img width="414" height="414" fetchpriority="low" src="/assets/adult.webp" alt="Man smiling outdoors"></div>
 <div class="wrap hero-inner">
 <div class="hero-text"><span class="label hero-label">${icon('pin')}Bhiwani, Haryana</span>
-<div aria-live="polite" class="intro"><h1>Your Smile,<br><em>Our Priority.</em><span class="sr"> – Vinayak Dental Care in Bhiwani</span></h1>
-<p>Gentle, modern dentistry for the whole family at Vinayak Dental Care in Bhiwani.</p></div>
+<div aria-live="off" aria-atomic="true" class="intro"><h1>Your Smile,<br><em>Our Priority.</em><span class="sr"> – Vinayak Dental Care in Bhiwani</span></h1>
+<div class="summaries">
+<p>Gentle, modern dentistry for the whole family at Vinayak Dental Care in Bhiwani.</p>
+<p aria-hidden="true">Help your child feel at ease with friendly check-ups and practical advice for healthy teeth.</p>
+<p aria-hidden="true">Explore your options for repairing damaged teeth and replacing missing ones.</p></div></div>
 <div class="actions">${book()}<a class="btn outline explore" href="#services">Explore Our Services</a></div>
-<div class="dots">${['Family dentistry','Child dentistry','Restorative dentistry'].map((x,i)=>`<button aria-label="Show ${x}" aria-pressed="${i===0}"></button>`).join('')}</div></div></div></section>
+<div class="hero-controls"><div class="dots">${['Family dentistry','Child dentistry','Restorative dentistry'].map((x,i)=>`<button aria-label="Show ${x}" aria-pressed="${i===0}"></button>`).join('')}</div>
+<button type="button" class="rotation" aria-label="Pause slideshow" hidden><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path d="M5 3l12 7-12 7z"/></svg></button>
+</div></div></div></section>
 <section class="wrap info" aria-label="Clinic details">
 ${mark('pin','Our Location',`Bhiwani, Haryana<br><a ${ext} href="${c.maps}">Get directions</a>`)}
 ${mark('clock','Clinic Hours',hours)}
