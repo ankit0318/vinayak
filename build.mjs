@@ -1,5 +1,5 @@
 import {mkdirSync,writeFileSync,existsSync} from 'node:fs'
-import {clinic as c, doctors, portraitWidths, reviews, categories, gallery, treatments as t, articles} from './content.mjs'
+import {clinic as c, doctors, biographies, portraitWidths, reviews, categories, gallery, treatments as t, articles} from './content.mjs'
 const icons={
  pin:'<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
  clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5v6l4 2"/>',
@@ -69,18 +69,27 @@ ${contact?'':`<dialog id="booking" aria-labelledby="booking-title"><button class
 }
 const portraitsReady = doctors.every(([, , , slug]) =>
   portraitWidths.every(w => existsSync(`dist/assets/${slug}-${w}.webp`)))
-const doctorCard = ([name, role, initials, slug]) => {
+const doctorCard = ([name, role, initials, slug], detailed) => {
   const srcset = portraitWidths.map(w => `/assets/${slug}-${w}.webp ${w}w`).join(', ')
   const portrait = portraitsReady
     ? `<img src="/assets/${slug}-768.webp" srcset="${srcset}"
-        sizes="(max-width: 510px) min(89vw, 384px), (max-width: 900px) 42vw, 384px"
+        sizes="${detailed ? '(max-width: 730px) min(76vw, 300px), min(31vw, 360px)' : '(max-width: 510px) min(89vw, 384px), (max-width: 900px) 42vw, 384px'}"
         width="768" height="960" loading="lazy" decoding="async" alt="${name}">`
     : `<span aria-hidden="true">${initials}</span>`
-  return `<article class="doctor">${portrait}<div><h3>${name}</h3><p>${esc(role)}</p></div></article>`
+  if (!detailed) return `<article class="doctor">${portrait}<div><h3>${name}</h3><p>${esc(role)}</p></div></article>`
+  const bio = biographies[slug]
+  return `<article class="doctor" id="${slug}">
+    ${portrait}
+    <div class="bio-copy">
+      <h3>${name}${bio.degrees ? `, <small>${bio.degrees}</small>` : ''}</h3>
+      <p class="bio-role">${esc(bio.subtitle ?? role)}</p>
+      ${bio.paragraphs.map(text=>`<p>${esc(text)}</p>`).join('\n')}
+    </div>
+  </article>`
 }
-const team=`<section class="wrap section reveal${portraitsReady?' portraits':''}" id="dentists">
+const team = (detailed = false) => `<section class="wrap section reveal${detailed?' biographies':portraitsReady?' portraits':''}" id="dentists">
 ${heading('Our dental team','Meet your <em>dentists</em>')}
-<div class="pair">${doctors.map(doctorCard).join('')}</div></section>`
+<div class="${detailed?'profiles':'pair'}">${doctors.map(doctor=>doctorCard(doctor,detailed)).join('')}</div></section>`
 const review=([name,body])=>`<figure class="review"><blockquote>${body}</blockquote><figcaption>${name}</figcaption></figure>`
 const controls=label=>`<div class="controls"><button aria-label="Previous ${label}" data-step="-1">${icon('left')}</button><button aria-label="Next ${label}" data-step="1">${icon('right')}</button></div>`
 const why=`<section class="tint"><div class="wrap section split reveal"><div class="framed">${photo('brushing')}</div><div>${heading('Why Vinayak Dental Care','Care for the <em>whole family</em>')}${[
@@ -135,11 +144,11 @@ ${heading('Our services','Explore our <em>treatments</em>')}
 <div class="featured-care">${features.map(featureCard).join('')}</div>
 <div class="all-services"><a class="btn outline" href="/services/">All services</a></div>
 </section>`
-page('','Vinayak Dental Care | Family Dentist in Bhiwani, Haryana','Visit Vinayak Dental Care in Bhiwani for family and child dentistry, root canal treatment, implants and clear aligners. Open seven days a week.',hero+services+why+team+
+page('','Vinayak Dental Care | Family Dentist in Bhiwani, Haryana','Visit Vinayak Dental Care in Bhiwani for family and child dentistry, root canal treatment, implants and clear aligners. Open seven days a week.',hero+services+why+team()+
 `<section class="tint"><div class="wrap section reveal" data-slider><div class="row">${heading('Patient reviews','In their <em>own words</em>')}${controls('review')}</div><div class="track">${reviews.map(review).join('')}</div><a class="text-link" href="/reviews/">All patient reviews</a></div></section>`)
 const banner=(label,title,body)=>`<section class="banner"><div class="wrap"><span class="label">${label}</span><h1>${title}</h1><p>${body}</p></div></section>`
 page('about-us','About Our Dentists in Bhiwani | Vinayak Dental Care','Meet Dr. Rahul Vashisth and Dr. Himani Kaushik at Vinayak Dental Care, serving families in Bhiwani, Haryana since 2022.',
-banner('About us · Since 2022','Vinayak <em>Dental Care</em>','We opened our dental clinic in Bhiwani in 2022 to make affordable, personalised dental care accessible to local families.')+team+
+banner('About us · Since 2022','Vinayak <em>Dental Care</em>','We opened our dental clinic in Bhiwani in 2022 to make affordable, personalised dental care accessible to local families.')+team(true)+
 `<section class="tint"><div class="wrap section pair"><div><h2>Our mission</h2><p>Provide compassionate dental and facial care with modern technology, ethical decisions and a focus on comfort, safety and lasting oral health.</p></div><div><h2>Our vision</h2><p>Become a trusted centre for dentistry and facial aesthetics in Bhiwani through clinical expertise, innovation and a commitment to patient satisfaction.</p></div></div></section>
 <section class="wrap section reveal">${heading('Our values','What guides <em>our care</em>')}<div class="grid">${[['Ethics','Honest advice, clear prices and treatment decisions made together.'],['Esthetics','Natural-looking results designed around your smile and facial features.'],['Excellence','Continuous learning, modern techniques and attention to the quality of every treatment.']].map(([v,p])=>`<div><h3>${v}</h3><p>${p}</p></div>`).join('')}</div></section>`)
 const schemaFor=k=>({'@type':'Service',name:t[k][1],description:t[k][3],url:c.url+service(k),areaServed:'Bhiwani, Haryana',provider:{'@id':business['@id']}})

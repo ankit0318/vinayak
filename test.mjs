@@ -1,6 +1,6 @@
 import {readFileSync, existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
-import {clinic, treatments, doctors, portraitWidths} from './content.mjs'
+import {clinic, treatments, doctors, biographies, portraitWidths} from './content.mjs'
 const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set(),descs=new Set(), linked=new Set()
 assert.equal(urls.length,30)
@@ -62,6 +62,16 @@ for (const file of ['dist/index.html', 'dist/about-us/index.html']) {
   assert.equal(portraits.length, doctors.length)
   for (const [index, [img]] of portraits.entries()) {
     const [name, , , slug] = doctors[index]
+    const profile = biographies[slug]
+    if (file === 'dist/about-us/index.html') {
+      const card = team.split(`id="${slug}">`)[1].split('</article>')[0]
+      assert.ok(card.includes(img))
+      for (const text of profile.paragraphs) assert.ok(card.includes(text))
+      if (profile.degrees) assert.ok(card.includes(profile.degrees))
+      if (profile.subtitle) assert.ok(card.includes(profile.subtitle))
+    } else {
+      for (const text of profile.paragraphs) assert.ok(!team.includes(text))
+    }
     assert.ok(img.includes(`alt="${name}"`))
     assert.ok(img.includes(`src="/assets/${slug}-768.webp"`))
     assert.match(img,/loading="lazy"/)

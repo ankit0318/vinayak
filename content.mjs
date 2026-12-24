@@ -12,6 +12,24 @@ export const doctors = [
   ['Dr. Rahul Vashisth','Founder & Dentist','RV','dr-rahul-vashisth'],
   ['Dr. Himani Kaushik','Dentist','HK','dr-himani-kaushik']
 ]
+export const biographies = {
+  'dr-rahul-vashisth': {
+    paragraphs: [
+      'Dr. Rahul Vashisth is a dedicated dental professional committed to providing comprehensive, ethical, and quality dental care. With a special focus on Root Canal Treatment (Endodontics) and Dental Implants, he strives to restore oral health, preserve natural teeth, and help patients regain confident, healthy smiles.',
+      "His approach combines clinical precision, modern dental techniques, and a compassionate understanding of every patient's needs. He believes in educating patients, maintaining transparency in treatment planning, and delivering care that prioritises long-term oral health."
+    ]
+  },
+  'dr-himani-kaushik': {
+    degrees: 'BDS, MDS',
+    subtitle: 'Specialist in Paediatric Dentistry | Comprehensive Family Dental Care',
+    paragraphs: [
+      'Dr. Himani Kaushik is a dedicated dental professional and specialist in Paediatric Dentistry, committed to providing comprehensive, compassionate, and quality dental care for the entire family.',
+      'Her clinical expertise includes paediatric dentistry, gentle root canal treatments, early diagnosis and management of developing malocclusion, preventive dentistry, and comprehensive restorative dental care.',
+      "She focuses on early orthodontic intervention to guide the healthy growth and development of children's teeth and jaws, while providing personalised dental solutions for patients of all age groups.",
+      'With a special emphasis on child-friendly behaviour management, gentle treatment techniques, and patient comfort, she strives to make every dental visit a positive and reassuring experience. Her approach combines clinical precision, preventive care, and individualised treatment planning to promote long-term oral health.'
+    ]
+  }
+}
 export const reviews = [
   ['Ankit Sharma','Painless Root canal treatment done by Dr. Rahul. He explained the the procedure very well in leyman language. He made my overall experience good.'],
   ['Mamta Sharma','Dental checkup aur treatment ke liye best clinic hai. Maine yaha se daato ki cleaning karai thi aur bhot acha result aaya. Thankyou Doctor and vinayak dental hospital.'],

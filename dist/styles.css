@@ -128,6 +128,20 @@ nav [aria-current]:after{content:'';position:absolute;bottom:3px;left:0;width:10
 .portraits .doctor div{padding:21px 12px 24px}
 .portraits .doctor h3{font-size:clamp(1.25rem,2vw,1.6rem)}
 .portraits .doctor p{color:var(--blue);font-weight:550}
+.biographies{max-width:1120px}
+.biographies .section-title{text-align:center}
+.profiles .doctor{display:grid;grid-template-columns:min(31vw,360px) minmax(0,1fr);gap:clamp(28px,5vw,76px);border:0;padding:0;border-radius:0}
+.profiles .doctor+.doctor{margin-top:clamp(36px,5vw,72px);padding-top:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
+.profiles img{width:100%;height:auto;aspect-ratio:4/5;border-radius:22px}
+.bio-copy h3{font-size:clamp(1.65rem,2.6vw,2.35rem);letter-spacing:-.045em}
+.bio-copy h3 small{font-size:.68em;white-space:nowrap;letter-spacing:-.02em}
+.bio-copy .bio-role{color:var(--blue);font-weight:600;line-height:1.45;text-wrap:balance;margin-top:8px}
+.bio-copy p+p{margin-top:16px}
+@media(max-width:730px){
+  .profiles .doctor{grid-template-columns:minmax(0,1fr);gap:20px}
+  .profiles img{width:min(76vw,300px);justify-self:center}
+  .bio-copy h3,.bio-copy .bio-role{text-align:center}
+}
 .review{display:flex;flex-direction:column;align-items:start;flex:0 0 calc((100% - 48px)/3);gap:16px}
 .review:before{content:'“';font:italic 500 4.5rem/.9 Serif4,Georgia,serif;color:var(--blue);height:36px}
 blockquote{color:var(--text);line-height:1.7}
