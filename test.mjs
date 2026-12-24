@@ -15,6 +15,16 @@ for(const url of urls){
  const footer=html.split('<footer>')[1].split('</footer>')[0]
  assert.ok(footer.includes('href="'+clinic.instagram+'" target="_blank" rel="noopener noreferrer"'),url)
  assert.ok(footer.includes('</svg>Instagram</a>'),url)
+ if (new URL(url).pathname==='/about-us/') {
+   const intro = html.match(/<section class="banner about-banner">([\s\S]*?)<\/section>/)[1]
+   assert.match(intro, /<p>We started our dental clinic[\s\S]*?<img src="\/assets\/vinayak-entrance-960.webp"/)
+   for (const width of [640,960,1280]) {
+     const image = '/assets/vinayak-entrance-'+width+'.webp'
+     assert.ok(intro.includes(image+' '+width+'w') && existsSync('dist'+image), image)
+   }
+ } else {
+   assert.ok(!html.includes('/assets/vinayak-entrance-'),url)
+ }
  if (new URL(url).pathname==='/gallery/') {
    const main=html.split('<main id="main">')[1].split('</main>')[0]
    assert.equal((main.match(/<img /g)||[]).length,clinicPhotos.length)
