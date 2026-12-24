@@ -30,7 +30,8 @@ const serviceMenu = `<div id="categories" hidden>
   <div class="direct-care">${['dental-implants','root-canal-treatment'].map(key=>`<a href="${service(key)}">${t[key][1]}</a>`).join('')}</div>
   ${categories.map((name,i)=>`<a href="/services/#c${i}">${esc(name)}</a>`).join('')}
 </div>`
-const header=active=>`<a class="skip" href="#main">Skip to content</a><header><div class="wrap header"><div class="brand">${logo}<span class="tagline">A complete oral care center</span></div><nav id="nav" aria-label="Main">${Object.entries(nav).map(([k,v])=>{
+const tagline='A complete oral care center'
+const header=active=>`<a class="skip" href="#main">Skip to content</a><header><div class="wrap header"><div class="brand">${logo}<span class="tagline">${tagline}</span></div><nav id="nav" aria-label="Main">${Object.entries(nav).map(([k,v])=>{
  const a=`<a href="${link(k)}" ${k===active?'aria-current="page"':''}>${v}</a>`
  return k==='services'?`<div class="nav-services">${a}<button aria-label="Treatment menu" aria-controls="categories" aria-expanded="false">${icon('down')}</button>${serviceMenu}</div>`:a
 }).join('')}</nav><div class="top-actions">${book()}<button class="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button></div></div></header>`
@@ -83,7 +84,9 @@ const doctorCard = ([name, role, initials, slug], detailed) => {
         sizes="${detailed ? '(max-width: 730px) min(76vw, 300px), min(31vw, 360px)' : '(max-width: 510px) min(89vw, 384px), (max-width: 900px) 42vw, 384px'}"
         width="768" height="960" loading="lazy" decoding="async" alt="${name}">`
     : `<span aria-hidden="true">${initials}</span>`
-  if (!detailed) return `<article class="doctor">${portrait}<div><h3>${name}</h3><p>${esc(role)}</p></div></article>`
+  if (!detailed) return `<a class="doctor" href="/about-us/#${slug}" aria-label="View profile of ${name}">
+    ${portrait}<div><h3>${name}</h3><p>${esc(role)}</p><strong class="profile-link">View profile ${icon('right')}</strong></div>
+  </a>`
   const bio = biographies[slug]
   return `<article class="doctor" id="${slug}">
     ${portrait}
@@ -112,7 +115,8 @@ const hero=`<section class="hero" aria-label="Featured care">
 <div class="hero-art other" aria-hidden="true"><img width="414" height="414" fetchpriority="low" src="/assets/child.webp" alt="A child smiling with her toothbrush"></div>
 <div class="hero-art other" aria-hidden="true"><img width="414" height="414" fetchpriority="low" src="/assets/adult.webp" alt="Man smiling outdoors"></div>
 <div class="wrap hero-inner">
-<div class="hero-text"><span class="label hero-label">${icon('pin')}<span>${c.street}, <span class="city">Bhiwani, Haryana</span></span></span>
+<div class="hero-text"><span class="hero-tagline">${tagline}</span>
+<span class="label hero-label">${icon('pin')}<span>${c.street}, <span class="city">Bhiwani, Haryana</span></span></span>
 <div aria-live="off" aria-atomic="true" class="intro"><h1>Your Smile,<br><em>Our Priority.</em><span class="sr"> – Vinayak Dental Care in Bhiwani</span></h1>
 <div class="summaries">
 <p>Gentle, modern dentistry for the whole family at Vinayak Dental Care in Bhiwani.</p>

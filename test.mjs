@@ -92,6 +92,8 @@ for (const [i,keys] of [[2,['braces','clear-aligners']],[9,['dental-veneers','sm
   for(const key of keys) assert.ok(section.includes(`href="/services/${key}/"`))
 }
 assert.doesNotMatch(home,/Pause slideshow|class="rotation"/)
+assert.ok(home.includes('<span class="hero-tagline">A complete oral care center</span>'))
+assert.match(home, /class="hero-text"[\s\S]*?class="actions"><a [^>]*data-book=""/)
 assert.ok(home.includes(clinic.street+', <span class="city">Bhiwani, Haryana'))
 console.log('Passed: ordered treatment photos, combined services, full catalog, hero location and controls.')
 
@@ -112,6 +114,8 @@ for (const file of ['dist/index.html', 'dist/about-us/index.html']) {
       if (profile.degrees) assert.ok(card.includes(profile.degrees))
       if (profile.subtitle) assert.ok(card.includes(profile.subtitle))
     } else {
+      const card=team.split('href="/about-us/#'+slug+'"')[1].split('</a>')[0]
+      assert.ok(card.includes(img) && card.includes('<h3>'+name+'</h3>'),slug)
       for (const text of profile.paragraphs) assert.ok(!team.includes(text))
     }
     assert.ok(img.includes(`alt="${name}"`))
