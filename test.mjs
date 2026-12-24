@@ -1,0 +1,32 @@
+import {readFileSync, existsSync} from 'node:fs'
+import {strict as assert} from 'node:assert'
+import {clinic} from './content.mjs'
+const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
+const titles=new Set(),descs=new Set(), linked=new Set()
+assert.equal(urls.length,30)
+for(const url of urls){
+ const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
+ assert.equal((html.match(/<h1>/g)||[]).length,1,url)
+ assert.ok(html.includes('rel="canonical" href="'+url+'"'))
+ assert.ok(!html.includes('2025'))
+ titles.add(html.match(/<title>(.*?)<\/title>/)[1])
+ descs.add(html.match(/<meta name="description" content="([^"]+)"/)[1])
+ const graph=JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1])['@graph']
+ assert.equal(graph[0].foundingDate,'2022')
+ assert.equal(graph[0].telephone,clinic.phone)
+ assert.equal(graph[1]['@type'],'BreadcrumbList')
+ if(url.match(/services\/.+\//)) assert.equal(graph[2]['@type'],'Service')
+ if(url.match(/blog\/.+\//)) assert.equal(graph[2]['@type'],'Article')
+ assert.ok(!html.includes('aggregateRating'))
+ for(const [,dest] of html.matchAll(/(?:src|href)="([/#][^"]*)"/g)){
+  const {pathname:p,hash}=new URL(dest,url)
+  const file='dist'+p+(p.endsWith('/')?'index.html':'')
+  assert.ok(existsSync(file),file)
+  if(p.endsWith('/')) linked.add(clinic.url+p)
+  if(hash) assert.ok(readFileSync(file,'utf8').includes('id="'+hash.slice(1)+'"'),file+hash)
+ }
+}
+assert.equal(titles.size,urls.length)
+assert.equal(descs.size,urls.length)
+assert.deepEqual(linked,new Set(urls))
+console.log('Passed: '+urls.length+' unique pages, metadata, internal links, assets, fragments, JSON-LD, sitemap coverage.')
