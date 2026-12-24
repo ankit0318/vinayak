@@ -4,11 +4,20 @@ import {clinic, treatments, doctors, biographies, portraitWidths} from './conten
 const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set(),descs=new Set(), linked=new Set()
 assert.equal(urls.length,31)
+for (const [asset,limit] of [['logo.svg',3072],['favicon.svg',1024]]) {
+ const svg=readFileSync('dist/assets/'+asset)
+ assert.ok(svg.length < limit,asset)
+ assert.doesNotMatch(svg.toString(), /<image|data:image/)
+}
 for(const url of urls){
  const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
  assert.equal((html.match(/<h1>/g)||[]).length,1,url)
  assert.ok(html.includes('rel="canonical" href="'+url+'"'))
  assert.ok(!html.includes('2025'))
+ assert.equal(html.split('src="/assets/logo.svg?v=2"').length-1,2,url)
+ assert.ok(html.includes('rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg"'))
+ assert.ok(html.includes('rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"'))
+ assert.ok(html.includes('rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"'))
  assert.ok(html.includes('<span class="tagline">A complete oral care center</span>'))
  const menu=html.match(/<div id="categories" hidden>([\s\S]*?)<\/nav>/)[1]
  assert.match(menu, /href="\/services\/dental-implants\/">Dental Implants<\/a>/)
@@ -19,6 +28,7 @@ for(const url of urls){
  const graph=JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1])['@graph']
  assert.equal(graph[0].foundingDate,'2022')
  assert.equal(graph[0].telephone,clinic.phone)
+ assert.equal(graph[0].logo,clinic.url+'/assets/logo.svg?v=2')
  assert.equal(graph[1]['@type'],'BreadcrumbList')
  if(url.match(/services\/.+\//)) assert.equal(graph[2]['@type'],'Service')
  if(url.match(/blog\/.+\//)) assert.equal(graph[2]['@type'],'Article')

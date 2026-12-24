@@ -28,7 +28,7 @@ header{position:relative;z-index:5;background:#fff}
 .brand{display:grid;justify-items:center;gap:4px}
 .tagline{font-size:.75rem;font-weight:500;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;color:var(--text)}
 .logo{gap:8px;line-height:1;flex:none}
-.logo img{width:46px}
+.logo img{width:38px;object-fit:contain}
 .logo span{font-size:1.78rem;font-weight:750;letter-spacing:-.055em}
 .logo small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.185em;color:var(--blue);margin-top:5px}
 nav{gap:clamp(18px,2.1vw,36px);font-size:.97rem;font-weight:550}
@@ -154,7 +154,7 @@ figcaption{font-weight:650;margin-top:auto}
 .review-initials{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#e7f1ff;color:var(--blue);font-size:.75rem;font-weight:700}
 .cta{display:flex;align-items:center;justify-content:center;gap:5%;padding:80px 0}
 footer{background:#0d274b;color:white;padding:50px 0 26px}
-footer .logo img{filter:brightness(0) invert(1)}
+footer .logo img{box-sizing:content-box;background:white;padding:5px 10px;border-radius:12px}
 footer .logo small,footer a:hover{color:white}
 .foot-row+.foot-row{margin-top:34px;padding-top:25px;border-top:1px solid #ffffff30;font-size:.9rem;color:#d4e7ff}
 .foot-links{display:flex;gap:20px;flex-wrap:wrap}
@@ -214,7 +214,7 @@ body:has(dialog[open]){overflow:hidden}
 .header .btn{padding-inline:16px}.hero p{max-width:440px}
 }
 @media(max-width:1060px){
-.header{height:78px}.top-actions{gap:20px}.menu{display:block;font-size:1.3rem}
+.header{height:78px}.logo img{width:33px}.top-actions{gap:20px}.menu{display:block;font-size:1.3rem}
 .menu[aria-expanded=false] svg+svg,.menu[aria-expanded=true] svg:first-child{display:none}
 nav{display:none;position:absolute;left:0;right:0;top:100%;padding:12px 5% 22px;background:white;box-shadow:0 18px 24px #18395915;max-height:80dvh;overflow:auto}
 nav.open,nav a{display:block}.nav-services{flex-wrap:wrap}.nav-services button{width:42px;height:42px}
@@ -241,7 +241,7 @@ nav [aria-current]:after{display:none}
 .doctor span{width:65px;height:65px;font-size:1.55rem}
 }
 @media(max-width:730px){
-.wrap{width:89%}.header{height:72px}.logo img{width:36px}.logo span{font-size:1.4rem}.logo small{font-size:.625rem;letter-spacing:.13em}
+.wrap{width:89%}.header{height:72px}.logo img{width:28px}.logo span{font-size:1.4rem}.logo small{font-size:.625rem;letter-spacing:.13em}
 .logo{gap:5px}.header .btn{font-size:.81rem;min-height:40px;padding:10px 14px}.header .btn svg{display:none}.top-actions{gap:13px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(260px,77vw,392px);background:#e7f4ff}
 .hero-text{animation:none}
@@ -301,7 +301,7 @@ form{padding:26px 20px}.contact form{margin-inline:-6px}
 .header .btn{white-space:normal;width:98px;text-align:center}
 }
 @media(max-width:385px){
-.header{gap:6px}.header .btn{font-size:.715rem;padding-inline:9px}.top-actions{gap:8px}.logo img{width:31px}.logo span{font-size:1.25rem}.logo small{font-size:.5625rem}
+.header{gap:6px}.header .btn{font-size:.715rem;padding-inline:9px}.top-actions{gap:8px}.logo img{width:25px}.logo span{font-size:1.25rem}.logo small{font-size:.5625rem}
 .info{padding-inline:14px}.info-item{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -13,7 +13,7 @@ const icons={
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const photo=(id,loading='lazy')=>`<img src="/assets/${id}.webp" width="414" height="414" loading="${loading}" alt="${gallery[id]}">`
-const logo=`<a href="/" class="logo" aria-label="Vinayak Dental Care home"><img src="/assets/logo.svg" alt="" width="48" height="52"><span>Vinayak<small>DENTAL CARE</small></span></a>`
+const logo=`<a href="/" class="logo" aria-label="Vinayak Dental Care home"><img src="/assets/logo.svg?v=2" alt="" width="140" height="202"><span>Vinayak<small>DENTAL CARE</small></span></a>`
 const nav={'':'Home','about-us':'About Us',services:'Services',reviews:'Reviews',gallery:'Gallery',blog:'Blog','contact-us':'Contact Us'}
 const link=k=>k?'/'+k+'/':'/'
 const service=k=>link('services/'+k)
@@ -46,7 +46,7 @@ const appointment=`<form id="appointment" action="${wa}" method="get" ${ext}>
 <button class="btn" type="submit">${icon('wa')}Continue to WhatsApp</button>
 <p class="sent" hidden>Send your message in WhatsApp to complete your request. You can also call ${phone}.</p></form>`
 const cta=`<section class="wrap cta reveal"><h2>Ready to plan <em>your visit?</em></h2>${book()}</section>`
-const business={'@type':['Dentist','Organization'],'@id':c.url+'/#clinic',name:c.name,url:c.url,telephone:c.phone,email:c.email,foundingDate:'2022',address:{'@type':'PostalAddress',streetAddress:c.street,addressLocality:'Bhiwani',addressRegion:'Haryana',addressCountry:'IN'},areaServed:'Bhiwani, Haryana',hasMap:c.maps,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'19:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:'Sunday',opens:'10:00',closes:'17:00'}],employee:doctors.map(([name,jobTitle])=>({'@type':'Person',name,jobTitle}))}
+const business={'@type':['Dentist','Organization'],'@id':c.url+'/#clinic',name:c.name,url:c.url,logo:c.url+'/assets/logo.svg?v=2',telephone:c.phone,email:c.email,foundingDate:'2022',address:{'@type':'PostalAddress',streetAddress:c.street,addressLocality:'Bhiwani',addressRegion:'Haryana',addressCountry:'IN'},areaServed:'Bhiwani, Haryana',hasMap:c.maps,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'19:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:'Sunday',opens:'10:00',closes:'17:00'}],employee:doctors.map(([name,jobTitle])=>({'@type':'Person',name,jobTitle}))}
 const pages=[]
 function page(path,title,desc,content,schema=[],image='family-dentistry'){
  const [active,sub]=path.split('/'),url=c.url+link(path),contact=active==='contact-us'
@@ -61,7 +61,10 @@ function page(path,title,desc,content,schema=[],image='family-dentistry'){
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${c.url}/assets/${image}.webp"><meta property="og:type" content="${active==='blog'&&sub?'article':'website'}">
-<link rel="icon" href="/assets/logo.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 ${c.searchConsole?`<meta name="google-site-verification" content="${esc(c.searchConsole)}">`:''}
 ${/^G-[A-Z0-9]+$/.test(c.ga4)?`<script async src="https://www.googletagmanager.com/gtag/js?id=${c.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${c.ga4}',{allow_google_signals:false,allow_ad_personalization_signals:false})</script>`:''}

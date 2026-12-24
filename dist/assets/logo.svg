@@ -1,5 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 56" fill="none">
-<path d="M34 8C29 8 27 10 23 8.4 8 1 0 14 6 27c4 8 4 22 10 23 6 1 4-19 11-19s5 20 11 18c6-2 5-19 11-27" stroke="#1263dc" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M16 13q10 9 20 0c-8 4-13 0-20 0Z" fill="#1263dc"/>
-<path d="M44 0c2 8 2 9 10 11-8 1-9 3-10 10-2-7-3-9-10-10 7-2 8-3 10-11" fill="#2f91ee"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 11 140 202">
+<title>Vinayak Dental Care</title>
+<defs>
+<linearGradient id="b" x2="1" y2=".5">
+<stop stop-color="#16539e"/><stop offset=".47" stop-color="#168ddd"/><stop offset="1" stop-color="#41c6f3"/>
+</linearGradient>
+<linearGradient id="t" x1="0" y1=".55" x2="1" y2=".2">
+<stop stop-color="#e63836"/><stop offset=".57" stop-color="#ff651b"/><stop offset="1" stop-color="#ffb600"/>
+</linearGradient>
+<linearGradient id="r" x1="0" y1=".68" x2="1" y2=".28">
+<stop stop-color="#1254a0"/><stop offset=".5" stop-color="#1381d4"/><stop offset="1" stop-color="#22a9ed"/>
+</linearGradient>
+<linearGradient id="s" x1=".5" y1="0" x2=".95" y2=".65">
+<stop stop-color="#40c2f2"/><stop offset=".55" stop-color="#1b96de"/><stop offset="1" stop-color="#40c7f4"/>
+</linearGradient>
+</defs>
+<path fill="url(#s)" d="M75 51C103 45 123 27 140 27.5C164 27.5 161 49 151 71C141 92 134 104 139 132C143 154 158 188 127 211C149 180 123 142 125.5 108C127 85 143 67 144 53C147 24 108 49 75 51Z"/>
+<path fill="url(#b)" d="M55.5 207C53 173 67 108 91 109C110 110 120 179 121.5 210C116 181 102 126 89 126C78 126 59 177 55.5 207Z"/>
+<path fill="url(#r)" d="M26.5 59Q29 62 33 63C19 108 60 132 50 154C46 164 28 163 28 150C28 139 42 139 43.5 148C44 151 43 153 42.5 155C52 159 51 141 41 124C31 106 17 89 26.5 59Z"/>
+<path fill="url(#b)" d="M34 164L44 162C41 178 44 199 53 210C39 201 31 186 34 164Z"/>
+<path fill="url(#r)" d="M43 65Q43 54 71 54Q56 55 52 64Q60 61 65 64L70 63Q61 71 48 70Q47 69 48 65Z"/>
+<path fill="url(#t)" d="M39 21C45 31 38 41 36.5 46C36 49 39 48 42 44Q46 39 52 36Q46 42 43 50Q51 43 58 43C49 46 43 59 34 57C27 55 31 46 35 40Q42 31 39 21Z"/>
+<path fill="url(#t)" d="M56 31Q51 28 46 27C43 26 44 22 48 23Q53 24 57 24C46 18 52 15 58 19L69 26L52 25ZM60 17C55 15 59 11 63 14Q68 16 72 21Z"/>
 </svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<title>Vinayak Dental Care</title>
+<linearGradient id="a" x2="1" y2=".5"><stop stop-color="#106cca"/><stop offset="1" stop-color="#38bfee"/></linearGradient>
+<path fill="url(#a)" d="M13 8C18 7 21 3 25 3C30 3 31 7 28 12C23 21 32 26 23 31C27 23 21 19 25 12C31 1 20 9 13 8ZM10 31C10 12 21 9 22 31C19 22 17 20 16 20S12 24 10 31ZM3 9L5 10C2 16 11 20 8 24C6 27 2 24 4 22Q6 20 7 23C8 20 0 16 3 9ZM5 26L7 25Q7 28 10 31Q6 30 5 26ZM7 11Q8 8 13 9L10 10L12 11Q7 13 7 11Z"/>
+<path fill="#fa5b21" d="M5 2Q7 4 6 7L10 5Q7 10 4 8Q3 7 5 2ZM7 3L8 1L13 4Z"/>
+</svg>
