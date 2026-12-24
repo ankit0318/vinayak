@@ -2,6 +2,7 @@ import {clinicPhotos} from './gallery-photos.mjs'
 import {mkdirSync,writeFileSync,existsSync} from 'node:fs'
 import {clinic as c, doctors, biographies, portraitWidths, reviews, categories, gallery, treatments as t, articles} from './content.mjs'
 const icons={
+ instagram:'<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/>',
  pin:'<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
  clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5v6l4 2"/>',
  phone:'<path d="M6.5 3h-3C2 3 2 5 2.6 7.5a19 19 0 0 0 14 14c2.5.5 4.5.4 4.5-1.4v-3a1.7 1.7 0 0 0-1.3-1.7l-3.8-1a2 2 0 0 0-2 .6l-1.5 1.5a18 18 0 0 1-5-5L9 10a2 2 0 0 0 .6-2l-1-3.7A2 2 0 0 0 6.5 3Z"/>',
@@ -36,7 +37,7 @@ const header=active=>`<a class="skip" href="#main">Skip to content</a><header><d
  const a=`<a href="${link(k)}" ${k===active?'aria-current="page"':''}>${v}</a>`
  return k==='services'?`<div class="nav-services">${a}<button aria-label="Treatment menu" aria-controls="categories" aria-expanded="false">${icon('down')}</button>${serviceMenu}</div>`:a
 }).join('')}</nav><div class="top-actions">${book()}<button class="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button></div></div></header>`
-const footer=`<footer><div class="wrap"><div class="foot-row">${logo}<div>${phone}<br><a href="mailto:${c.email}">${c.email}</a></div><div>${hours}</div></div><div class="foot-row"><span>© ${new Date().getFullYear()} Vinayak Dental Care, Bhiwani</span><div class="foot-links">${Object.entries(nav).slice(1).map(([k,v])=>`<a href="${link(k)}">${v}</a>`).join('')}</div></div></div></footer>`
+const footer=`<footer><div class="wrap"><div class="foot-row">${logo}<div>${phone}<br><a href="mailto:${c.email}">${c.email}</a><br><a class="instagram" href="${esc(c.instagram)}" ${ext}>${icon('instagram')}Instagram</a></div><div>${hours}</div></div><div class="foot-row"><span>© ${new Date().getFullYear()} Vinayak Dental Care, Bhiwani</span><div class="foot-links">${Object.entries(nav).slice(1).map(([k,v])=>`<a href="${link(k)}">${v}</a>`).join('')}</div></div></div></footer>`
 const appointment=`<form id="appointment" action="${wa}" method="get" ${ext}>
 <h2 id="booking-title">Book an appointment</h2><p>Send a request on WhatsApp. Our team will confirm your visit.</p>
 <div class="fields"><label>Full name<input name="fullName" autocomplete="name" required maxlength="70" pattern=".*\\S.*"></label>
@@ -48,7 +49,7 @@ const appointment=`<form id="appointment" action="${wa}" method="get" ${ext}>
 <button class="btn" type="submit">${icon('wa')}Continue to WhatsApp</button>
 <p class="sent" hidden>Send your message in WhatsApp to complete your request. You can also call ${phone}.</p></form>`
 const cta=`<section class="wrap cta reveal"><h2>Ready to plan <em>your visit?</em></h2>${book()}</section>`
-const business={'@type':['Dentist','Organization'],'@id':c.url+'/#clinic',name:c.name,url:c.url,logo:c.url+'/assets/logo.svg?v=2',telephone:c.phone,email:c.email,foundingDate:'2022',address:{'@type':'PostalAddress',streetAddress:c.street,addressLocality:'Bhiwani',addressRegion:'Haryana',addressCountry:'IN'},areaServed:'Bhiwani, Haryana',hasMap:c.maps,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'19:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:'Sunday',opens:'10:00',closes:'17:00'}],employee:doctors.map(([name,jobTitle])=>({'@type':'Person',name,jobTitle}))}
+const business={'@type':['Dentist','Organization'],'@id':c.url+'/#clinic',name:c.name,url:c.url,sameAs:[c.instagram.split('?')[0]],logo:c.url+'/assets/logo.svg?v=2',telephone:c.phone,email:c.email,foundingDate:'2022',address:{'@type':'PostalAddress',streetAddress:c.street,addressLocality:'Bhiwani',addressRegion:'Haryana',addressCountry:'IN'},areaServed:'Bhiwani, Haryana',hasMap:c.maps,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'19:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:'Sunday',opens:'10:00',closes:'17:00'}],employee:doctors.map(([name,jobTitle])=>({'@type':'Person',name,jobTitle}))}
 const pages=[]
 function page(path,title,desc,content,schema=[],image='family-dentistry'){
  const [active,sub]=path.split('/'),url=c.url+link(path),contact=active==='contact-us'
@@ -193,22 +194,14 @@ banner('Patient reviews','In their <em>own words</em>','Google review excerpts s
 const clinicTiles = clinicPhotos.map(([id,caption])=>{
   const url='/gallery/photos/'+id
   const thumb=existsSync('dist'+url+'-thumb.webp'), full=existsSync('dist'+url+'.webp')
-  if(thumb!==full) throw Error('Missing gallery image size for '+id)
-  if(!thumb) return ''
+  if(!thumb || !full) throw Error('Missing gallery image size for '+id)
   return `<button type="button" data-full="${url}.webp" aria-label="Enlarge image: ${esc(caption)}"><img loading="lazy" decoding="async" src="${url}-thumb.webp" alt="${esc(caption)}"></button>`
 }).join('')
-const galleryIntro = clinicTiles
-  ? banner('Gallery','Inside <em>Vinayak Dental Care</em>','An illustrated look at our dental team, reception and treatment rooms in Bhiwani.')
-  : banner('Gallery','A closer look at <em>dental care</em>','These illustrative images introduce dental equipment and treatments. They do not show our actual clinic, staff or patients.')
-const illustrations = ['chair','brushing','tools','aligner','implant','toothbrush']
-page('gallery','Dental Care Gallery | Vinayak Dental Care Bhiwani',clinicTiles
-  ? 'Browse the Vinayak Dental Care gallery for a look at the dentists, reception and treatment rooms in Bhiwani.'
-  : 'Explore the tools, treatment options and daily care techniques that patients may encounter during a dental visit in Bhiwani.',
-  galleryIntro+`<div class="wrap section">
-${clinicTiles ? `<div class="grid gallery clinic-photos">${clinicTiles}</div><h2>Dental care <em>illustrations</em></h2>
-  <p class="gallery-note">These illustrations show dental equipment and techniques.</p>` : ''}
-  <div class="grid gallery">${illustrations.map(k=>`<button aria-label="Enlarge image: ${gallery[k]}">${photo(k)}</button>`).join('')}</div>
-  </div><dialog id="viewer" aria-label="Gallery image"><button class="close" aria-label="Close">${icon('close')}</button><figure aria-live="polite"></figure>${controls('image')}</dialog>
+page('gallery','Dental Care Gallery | Vinayak Dental Care Bhiwani',
+  'Browse the Vinayak Dental Care gallery for a look at the dentists, reception and treatment rooms in Bhiwani.',
+  banner('Gallery','Inside <em>Vinayak Dental Care</em>','An illustrated look at our dental team, reception and treatment rooms in Bhiwani.')+
+  `<div class="wrap section grid gallery clinic-photos">${clinicTiles}</div>
+  <dialog id="viewer" aria-label="Gallery image"><button class="close" aria-label="Close">${icon('close')}</button><figure aria-live="polite"></figure>${controls('image')}</dialog>
   <script defer src="/gallery/viewer.js"></script>`)
 page('blog','Dental Health Guides for Families | Vinayak Dental Care','Dental health articles from Bhiwani on caring for children’s teeth, preventing decay, keeping gums healthy and understanding common treatments.',
 banner('The dental blog','Healthy smile <em>guides</em>','Practical answers to common questions about your family’s teeth.')+

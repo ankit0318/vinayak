@@ -23,4 +23,4 @@ DM Sans and Source Serif 4 are bundled under the SIL Open Font License. License 
 
 Run `node prepare-gallery.mjs examination.jpg dentists.jpg certificates.jpg consultation.jpg treatment.jpg reception.jpg` with paths to the six approved originals in that order. This uses ImageMagick and strips embedded metadata. Keep originals outside the repository. Run `node build.mjs && node test.mjs` afterwards.
 
-Only the Gallery page references the lazy WebP thumbnails. Its viewer requests one larger image when a visitor selects a photo. The illustrations are a separate collection below the clinic photos.
+Only the Gallery page references the lazy WebP thumbnails. Its viewer requests one larger image when a visitor selects a photo.

@@ -4,6 +4,7 @@ export const clinic = {
   street: 'Mini Bypass, Opp. Kadam Hospital',
   phone: '+919729439951', email: 'Contact@Vinayakdentalcare.in',
   maps: 'https://www.google.com/maps/search/?api=1&query=Vinayak+Dental+Hospital+Bhiwani+Haryana',
+  instagram: 'https://www.instagram.com/vinayakdental_care?jplx=MXZqeGxxbnQyMXR6Mg==',
   reviews: 'https://www.google.com/search?q=Vinayak+Dental+Hospital+Bhiwani+Google+reviews',
   ga4: '', searchConsole: ''
 }

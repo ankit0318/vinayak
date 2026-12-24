@@ -12,7 +12,13 @@ for (const [asset,limit] of [['logo.svg',3072],['favicon.svg',1024]]) {
 }
 for(const url of urls){
  const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
+ const footer=html.split('<footer>')[1].split('</footer>')[0]
+ assert.ok(footer.includes('href="'+clinic.instagram+'" target="_blank" rel="noopener noreferrer"'),url)
+ assert.ok(footer.includes('</svg>Instagram</a>'),url)
  if (new URL(url).pathname==='/gallery/') {
+   const main=html.split('<main id="main">')[1].split('</main>')[0]
+   assert.equal((main.match(/<img /g)||[]).length,clinicPhotos.length)
+   assert.doesNotMatch(main,/illustrations|dental equipment and techniques/i)
    assert.ok(html.includes('src="/gallery/viewer.js"'))
    const tiles = [...html.matchAll(/data-full="([^"]+)".*?(<img [^>]+>)/g)]
    assert.deepEqual(tiles.map(tile=>tile[1]),clinicPhotos.map(([id])=>'/gallery/photos/'+id+'.webp'))
@@ -41,6 +47,7 @@ for(const url of urls){
  const graph=JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1])['@graph']
  assert.equal(graph[0].foundingDate,'2022')
  assert.equal(graph[0].telephone,clinic.phone)
+ assert.deepEqual(graph[0].sameAs,['https://www.instagram.com/vinayakdental_care'])
  assert.equal(graph[0].logo,clinic.url+'/assets/logo.svg?v=2')
  assert.equal(graph[1]['@type'],'BreadcrumbList')
  if(url.match(/services\/.+\//)) assert.equal(graph[2]['@type'],'Service')
