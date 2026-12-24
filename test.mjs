@@ -39,3 +39,21 @@ assert.deepEqual(paths.sort(),Object.keys(treatments).map(k=>'/services/'+k+'/')
 assert.doesNotMatch(home,/Pause slideshow|class="rotation"/)
 assert.ok(home.includes(clinic.street+', <span class="city">Bhiwani, Haryana'))
 console.log('Passed: full homepage service list, hero location and controls.')
+
+for (const file of ['dist/index.html', 'dist/about-us/index.html']) {
+  const html = readFileSync(file,'utf8')
+  const team = html.match(/<section [^>]*id="dentists">([\s\S]*?)<\/section>/)[1]
+  assert.doesNotMatch(team,/work includes root canal treatment/)
+  assert.equal((team.match(/class="doctor"/g)||[]).length,2)
+  const portraits = [...team.matchAll(/<img [^>]+>/g)]
+  if (portraits.length) {
+    assert.equal(portraits.length,2)
+    for (const [img] of portraits) {
+      assert.match(img,/loading="lazy"/)
+      const versions = img.match(/srcset="([^"]+)"/)[1].split(', ')
+      assert.equal(versions.length,3)
+      for (const version of versions) assert.ok(existsSync('dist'+version.split(' ')[0]))
+    }
+  }
+}
+console.log('Passed: homepage and About Us team sections.')

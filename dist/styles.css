@@ -119,9 +119,15 @@ nav [aria-current]:after{content:'';position:absolute;bottom:3px;left:0;width:10
 .reason p{margin-top:6px;max-width:520px}
 .pair,.grid,.fields{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .doctor,.treatment,.review{padding:32px;border:1px solid var(--line);border-radius:22px;gap:24px;background:white}
-.doctor span,.doctor img{display:grid;place-items:center;border-radius:50%;background:#e1f0ff;color:var(--blue);font:italic 500 2.2rem Serif4,Georgia,serif;width:92px;height:92px;flex:none}
+.doctor span{display:grid;place-items:center;border-radius:50%;background:#e1f0ff;color:var(--blue);font:italic 500 2.2rem Serif4,Georgia,serif;width:92px;height:92px;flex:none}
 .doctor p,.treatment p{margin-top:5px}
-.focus{margin-top:20px}
+.portraits{text-align:center}
+.portraits .pair{grid-template-columns:repeat(2,minmax(0,384px));justify-content:center}
+.portraits .doctor{display:block;padding:0;overflow:hidden}
+.portraits .doctor img{width:100%;height:auto;aspect-ratio:4/5}
+.portraits .doctor div{padding:21px 12px 24px}
+.portraits .doctor h3{font-size:clamp(1.25rem,2vw,1.6rem)}
+.portraits .doctor p{color:var(--blue);font-weight:550}
 .review{display:flex;flex-direction:column;align-items:start;flex:0 0 calc((100% - 48px)/3);gap:16px}
 .review:before{content:'“';font:italic 500 4.5rem/.9 Serif4,Georgia,serif;color:var(--blue);height:36px}
 blockquote{color:var(--text);line-height:1.7}
@@ -208,7 +214,7 @@ nav [aria-current]:after{display:none}
 .grid{grid-template-columns:repeat(2,1fr)}.split,.contact{grid-template-columns:1fr;gap:36px}
 .framed img{height:340px}.pair{gap:18px}.group .pair{grid-template-columns:1fr}
 .foot-row{flex-wrap:wrap}.contact .info-item{flex-direction:row;gap:18px}.doctor{padding:18px;gap:14px}
-.doctor span,.doctor img{width:65px;height:65px;font-size:1.55rem}
+.doctor span{width:65px;height:65px;font-size:1.55rem}
 }
 @media(max-width:730px){
 .wrap{width:89%}.header{height:72px}.logo img{width:36px}.logo span{font-size:1.4rem}.logo small{font-size:.625rem;letter-spacing:.13em}
@@ -253,6 +259,7 @@ form{padding:26px 20px}.contact form{margin-inline:-6px}
 .treatment h3{font-size:1.1rem}
 }
 @media(max-width:510px){
+.portraits .pair{grid-template-columns:minmax(0,384px)}
 .grid:not(.gallery){grid-template-columns:1fr}
 .hero-label .city{display:block}
 .hero-label{font-size:.86rem;letter-spacing:0}

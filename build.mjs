@@ -1,4 +1,4 @@
-import {mkdirSync,writeFileSync} from 'node:fs'
+import {mkdirSync,writeFileSync,existsSync} from 'node:fs'
 import {clinic as c, doctors, reviews, categories, gallery, treatments as t, articles} from './content.mjs'
 const icons={
  pin:'<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
@@ -67,7 +67,21 @@ ${contact?'':`<dialog id="booking" aria-labelledby="booking-title"><button class
 <a class="whatsapp" href="${wa}" aria-label="Chat with Vinayak Dental Care on WhatsApp" ${ext}>${icon('wa')}</a>
 </body></html>`)
 }
-const team=`<section class="wrap section reveal" id="dentists">${heading('Our dental team','Meet your <em>dentists</em>')}<div class="pair">${doctors.map(([name,role,inits,file])=>`<div class="doctor">${file?`<img src="/assets/${file}" loading="lazy" alt="${name}">`:`<span aria-hidden="true">${inits}</span>`}<div><h3>${name}</h3><p>${role}</p></div></div>`).join('')}</div><p class="focus">Dr. Rahul’s work includes root canal treatment, restorative dentistry and preventive care for children and adults.</p></section>`
+const portraitWidths = [360,720,960]
+const portraitsReady = doctors.every(([, , , slug]) =>
+  portraitWidths.every(w => existsSync(`dist/assets/${slug}-${w}.webp`)))
+const doctorCard = ([name, role, initials, slug]) => {
+  const srcset = portraitWidths.map(w => `/assets/${slug}-${w}.webp ${w}w`).join(', ')
+  const portrait = portraitsReady
+    ? `<img src="/assets/${slug}-720.webp" srcset="${srcset}"
+        sizes="(max-width: 510px) min(89vw, 384px), (max-width: 900px) 42vw, 384px"
+        width="720" height="900" loading="lazy" decoding="async" alt="${name}">`
+    : `<span aria-hidden="true">${initials}</span>`
+  return `<article class="doctor">${portrait}<div><h3>${name}</h3><p>${esc(role)}</p></div></article>`
+}
+const team=`<section class="wrap section reveal${portraitsReady?' portraits':''}" id="dentists">
+${heading('Our dental team','Meet your <em>dentists</em>')}
+<div class="pair">${doctors.map(doctorCard).join('')}</div></section>`
 const review=([name,body])=>`<figure class="review"><blockquote>${body}</blockquote><figcaption>${name}</figcaption></figure>`
 const controls=label=>`<div class="controls"><button aria-label="Previous ${label}" data-step="-1">${icon('left')}</button><button aria-label="Next ${label}" data-step="1">${icon('right')}</button></div>`
 const why=`<section class="tint"><div class="wrap section split reveal"><div class="framed">${photo('brushing')}</div><div>${heading('Why Vinayak Dental Care','Care for the <em>whole family</em>')}${[

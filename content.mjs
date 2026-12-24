@@ -8,8 +8,8 @@ export const clinic = {
   ga4: '', searchConsole: ''
 }
 export const doctors = [
-  ['Dr. Rahul Vashisth','Founder & Dentist','RV',''],
-  ['Dr. Himani Kaushik','Dentist','HK','']
+  ['Dr. Rahul Vashisth','Founder & Dentist','RV','dr-rahul-vashisth'],
+  ['Dr. Himani Kaushik','Dentist','HK','dr-himani-kaushik']
 ]
 export const reviews = [
   ['Ankit Sharma','Painless Root canal treatment done by Dr. Rahul. He explained the the procedure very well in leyman language. He made my overall experience good.'],
