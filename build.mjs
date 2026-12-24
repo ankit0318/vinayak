@@ -107,11 +107,33 @@ ${mark('pin','Our Location',`${c.street}, Bhiwani, Haryana<br><a ${ext} href="${
 ${mark('clock','Clinic Hours',hours)}
 ${mark('phone','Call Us',`${phone}<br><a href="mailto:${c.email}">${c.email}</a>`)}
 </section>`
-const features=['dental-implants','root-canal-treatment','clear-aligners','pediatric-dentistry']
+const combinedCare = {
+  'clear-aligners': {
+    name: 'Braces and clear Aligners',
+    options: ['braces', 'clear-aligners'],
+    description: 'Compare fixed braces and removable trays for straightening teeth.'
+  },
+  'dental-veneers': {
+    name: 'Dental Veneers and Smile Makeover',
+    options: ['dental-veneers', 'smile-makeover'],
+    description: 'Explore changes to tooth shape, colour and the overall balance of your smile.'
+  }
+}
+const features = [
+  'pediatric-dentistry', 'root-canal-treatment', 'clear-aligners', 'dental-implants',
+  'crowns-and-bridges', 'dentures', 'dental-fillings', 'full-mouth-rehabilitation',
+  'wisdom-tooth-extraction', 'dental-veneers'
+]
+function featureCard(key) {
+  const [category,name,img] = t[key]
+  const combined = combinedCare[key]
+  const href = combined ? `/services/#c${category}` : service(key)
+  return `<a class="feature" href="${href}">${photo(img)}<h3>${esc(combined?.name ?? name)}</h3></a>`
+}
 const services=`<section id="services" class="wrap section reveal">
 ${heading('Our services','Explore our <em>treatments</em>')}
-<div class="featured-care">${features.map(k=>`<a class="feature" href="${service(k)}">${photo(t[k][2])}<h3>${t[k][1]}</h3></a>`).join('')}</div>
-<div class="service-list">${entry.filter(([k])=>!features.includes(k)).map(([k,v])=>`<a href="${service(k)}">${esc(v[1])}${icon('right')}</a>`).join('')}</div>
+<div class="featured-care">${features.map(featureCard).join('')}</div>
+<div class="all-services"><a class="btn outline" href="/services/">All services</a></div>
 </section>`
 page('','Vinayak Dental Care | Family Dentist in Bhiwani, Haryana','Visit Vinayak Dental Care in Bhiwani for family and child dentistry, root canal treatment, implants and clear aligners. Open seven days a week.',hero+services+why+team+
 `<section class="tint"><div class="wrap section reveal" data-slider><div class="row">${heading('Patient reviews','In their <em>own words</em>')}${controls('review')}</div><div class="track">${reviews.map(review).join('')}</div><a class="text-link" href="/reviews/">All patient reviews</a></div></section>`)
@@ -121,10 +143,20 @@ banner('About us · Since 2022','Vinayak <em>Dental Care</em>','We opened our de
 `<section class="tint"><div class="wrap section pair"><div><h2>Our mission</h2><p>Provide compassionate dental and facial care with modern technology, ethical decisions and a focus on comfort, safety and lasting oral health.</p></div><div><h2>Our vision</h2><p>Become a trusted centre for dentistry and facial aesthetics in Bhiwani through clinical expertise, innovation and a commitment to patient satisfaction.</p></div></div></section>
 <section class="wrap section reveal">${heading('Our values','What guides <em>our care</em>')}<div class="grid">${[['Ethics','Honest advice, clear prices and treatment decisions made together.'],['Esthetics','Natural-looking results designed around your smile and facial features.'],['Excellence','Continuous learning, modern techniques and attention to the quality of every treatment.']].map(([v,p])=>`<div><h3>${v}</h3><p>${p}</p></div>`).join('')}</div></section>`)
 const schemaFor=k=>({'@type':'Service',name:t[k][1],description:t[k][3],url:c.url+service(k),areaServed:'Bhiwani, Haryana',provider:{'@id':business['@id']}})
+function catalogGroup(category,index) {
+  const [primary, pair] = Object.entries(combinedCare).find(([key])=>t[key][0]===index) ?? []
+  const combinedCard = pair ? `<article class="treatment combined-care">
+    ${photo(t[primary][2])}<div><h3>${pair.name}</h3><p>${pair.description}</p>
+    <div class="care-options">${pair.options.map(k=>`<a href="${service(k)}">${t[k][1]}</a>`).join('')}</div></div>
+  </article>` : ''
+  const individualCards = entry.filter(([k,v])=>v[0]===index && !pair?.options.includes(k))
+    .map(([k,v])=>`<a class="treatment" href="${service(k)}">${photo(v[2])}<div><h3>${esc(v[1])}</h3><p>${v[3]}</p></div>${icon('right')}</a>`).join('')
+  return `<section class="group" id="c${index}"><h2>${category}</h2><div class="pair">${combinedCard}${individualCards}</div></section>`
+}
 page('services','Dental Treatments in Bhiwani | Vinayak Dental Care','Explore pediatric dentistry, restorative care, orthodontics, cosmetic dentistry and oral surgery at our Bhiwani dental clinic.',
 banner('Our services','Dental care <em>in Bhiwani</em>','Choose a category to find out what to expect and how to prepare.')+
 `<section class="wrap section catalog"><div class="filters"><button data-filter="all" aria-pressed="true">All services</button>${categories.map((x,i)=>`<button data-filter="c${i}" aria-pressed="false">${x}</button>`).join('')}</div>
-${categories.map((cat,i)=>`<section class="group" id="c${i}"><h2>${cat}</h2><div class="pair">${entry.filter(([,v])=>v[0]===i).map(([k,v])=>`<a class="treatment" href="${service(k)}">${photo(v[2])}<div><h3>${v[1]}</h3><p>${v[3]}</p></div>${icon('right')}</a>`).join('')}</div></section>`).join('')}</section>`,entry.map(([k])=>schemaFor(k)))
+${categories.map(catalogGroup).join('')}</section>`,entry.map(([k])=>schemaFor(k)))
 for(const [k,[i,name,img,intro,details,prep,related]] of entry){
  page('services/'+k,name+' in Bhiwani | Vinayak Dental Care',intro+' Learn about '+name.toLowerCase()+' at Vinayak Dental Care in Bhiwani.',
  `<section class="wrap section detail"><div><a class="label" href="/services/#c${i}">${categories[i]}</a><h1>${name} <em>in Bhiwani</em></h1><p class="lead">${intro}</p>

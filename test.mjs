@@ -33,12 +33,25 @@ console.log('Passed: '+urls.length+' unique pages, metadata, internal links, ass
 
 const home=readFileSync('dist/index.html','utf8')
 const serviceGrid=home.match(/<section id="services"[^>]*>([\s\S]*?)<\/section>/)[1]
-assert.doesNotMatch(serviceGrid,/data-slider|class="track"|View all services/)
-const paths=[...serviceGrid.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
-assert.deepEqual(paths.sort(),Object.keys(treatments).map(k=>'/services/'+k+'/').sort())
+assert.doesNotMatch(serviceGrid,/data-slider|class="track"/)
+const cards = [...serviceGrid.matchAll(/<a class="feature" href="([^"]+)"><img src="([^"]+)"[^>]*loading="lazy" alt="[^"]+"><h3>([^<]+)<\/h3><\/a>/g)]
+assert.deepEqual(cards.map(card=>card[3]), [
+  'Pediatric Dentistry','Root Canal Treatment','Braces and clear Aligners','Dental Implants',
+  'Crowns &amp; Bridges','Dentures','Dental Fillings','Full Mouth Rehabilitation',
+  'Wisdom Tooth Extraction','Dental Veneers and Smile Makeover'
+])
+assert.equal(new Set(cards.map(card=>card[2])).size,10)
+assert.match(serviceGrid,/href="\/services\/">All services<\/a>/)
+const catalog=readFileSync('dist/services/index.html','utf8')
+for (const key of Object.keys(treatments)) assert.ok(catalog.includes(`href="/services/${key}/"`))
+for (const [i,keys] of [[2,['braces','clear-aligners']],[9,['dental-veneers','smile-makeover']]]) {
+  const id=cards[i][1].split('#')[1]
+  const section=catalog.split(`id="${id}"`)[1].split('</section>')[0]
+  for(const key of keys) assert.ok(section.includes(`href="/services/${key}/"`))
+}
 assert.doesNotMatch(home,/Pause slideshow|class="rotation"/)
 assert.ok(home.includes(clinic.street+', <span class="city">Bhiwani, Haryana'))
-console.log('Passed: full homepage service list, hero location and controls.')
+console.log('Passed: ordered treatment photos, combined services, full catalog, hero location and controls.')
 
 for (const file of ['dist/index.html', 'dist/about-us/index.html']) {
   const html = readFileSync(file,'utf8')
