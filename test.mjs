@@ -1,6 +1,6 @@
 import {readFileSync, existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
-import {clinic} from './content.mjs'
+import {clinic, treatments} from './content.mjs'
 const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set(),descs=new Set(), linked=new Set()
 assert.equal(urls.length,30)
@@ -30,3 +30,12 @@ assert.equal(titles.size,urls.length)
 assert.equal(descs.size,urls.length)
 assert.deepEqual(linked,new Set(urls))
 console.log('Passed: '+urls.length+' unique pages, metadata, internal links, assets, fragments, JSON-LD, sitemap coverage.')
+
+const home=readFileSync('dist/index.html','utf8')
+const serviceGrid=home.match(/<section id="services"[^>]*>([\s\S]*?)<\/section>/)[1]
+assert.doesNotMatch(serviceGrid,/data-slider|class="track"|View all services/)
+const paths=[...serviceGrid.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+assert.deepEqual(paths.sort(),Object.keys(treatments).map(k=>'/services/'+k+'/').sort())
+assert.doesNotMatch(home,/Pause slideshow|class="rotation"/)
+assert.ok(home.includes(clinic.street+', <span class="city">Bhiwani, Haryana'))
+console.log('Passed: full homepage service list, hero location and controls.')

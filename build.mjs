@@ -42,7 +42,7 @@ const appointment=`<form id="appointment" action="${wa}" method="get" ${ext}>
 <button class="btn" type="submit">${icon('wa')}Continue to WhatsApp</button>
 <p class="sent" hidden>Send your message in WhatsApp to complete your request. You can also call ${phone}.</p></form>`
 const cta=`<section class="wrap cta reveal"><h2>Ready to plan <em>your visit?</em></h2>${book()}</section>`
-const business={'@type':['Dentist','Organization'],'@id':c.url+'/#clinic',name:c.name,url:c.url,telephone:c.phone,email:c.email,foundingDate:'2022',address:{'@type':'PostalAddress',addressLocality:'Bhiwani',addressRegion:'Haryana',addressCountry:'IN'},areaServed:'Bhiwani, Haryana',hasMap:c.maps,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'19:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:'Sunday',opens:'10:00',closes:'17:00'}],employee:doctors.map(([name,jobTitle])=>({'@type':'Person',name,jobTitle}))}
+const business={'@type':['Dentist','Organization'],'@id':c.url+'/#clinic',name:c.name,url:c.url,telephone:c.phone,email:c.email,foundingDate:'2022',address:{'@type':'PostalAddress',streetAddress:c.street,addressLocality:'Bhiwani',addressRegion:'Haryana',addressCountry:'IN'},areaServed:'Bhiwani, Haryana',hasMap:c.maps,openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'19:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:'Sunday',opens:'10:00',closes:'17:00'}],employee:doctors.map(([name,jobTitle])=>({'@type':'Person',name,jobTitle}))}
 const pages=[]
 function page(path,title,desc,content,schema=[],image='family-dentistry'){
  const [active,sub]=path.split('/'),url=c.url+link(path),contact=active==='contact-us'
@@ -80,7 +80,7 @@ const hero=`<section class="hero" aria-label="Featured care">
 <div class="hero-art other" aria-hidden="true"><img width="414" height="414" fetchpriority="low" src="/assets/child.webp" alt="A child smiling with her toothbrush"></div>
 <div class="hero-art other" aria-hidden="true"><img width="414" height="414" fetchpriority="low" src="/assets/adult.webp" alt="Man smiling outdoors"></div>
 <div class="wrap hero-inner">
-<div class="hero-text"><span class="label hero-label">${icon('pin')}Bhiwani, Haryana</span>
+<div class="hero-text"><span class="label hero-label">${icon('pin')}<span>${c.street}, <span class="city">Bhiwani, Haryana</span></span></span>
 <div aria-live="off" aria-atomic="true" class="intro"><h1>Your Smile,<br><em>Our Priority.</em><span class="sr"> – Vinayak Dental Care in Bhiwani</span></h1>
 <div class="summaries">
 <p>Gentle, modern dentistry for the whole family at Vinayak Dental Care in Bhiwani.</p>
@@ -88,16 +88,18 @@ const hero=`<section class="hero" aria-label="Featured care">
 <p aria-hidden="true">Explore your options for repairing damaged teeth and replacing missing ones.</p></div></div>
 <div class="actions">${book()}<a class="btn outline explore" href="#services">Explore Our Services</a></div>
 <div class="hero-controls"><div class="dots">${['Family dentistry','Child dentistry','Restorative dentistry'].map((x,i)=>`<button aria-label="Show ${x}" aria-pressed="${i===0}"></button>`).join('')}</div>
-<button type="button" class="rotation" aria-label="Pause slideshow" hidden><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path d="M5 3l12 7-12 7z"/></svg></button>
 </div></div></div></section>
 <section class="wrap info" aria-label="Clinic details">
-${mark('pin','Our Location',`Bhiwani, Haryana<br><a ${ext} href="${c.maps}">Get directions</a>`)}
+${mark('pin','Our Location',`${c.street}, Bhiwani, Haryana<br><a ${ext} href="${c.maps}">Get directions</a>`)}
 ${mark('clock','Clinic Hours',hours)}
 ${mark('phone','Call Us',`${phone}<br><a href="mailto:${c.email}">${c.email}</a>`)}
 </section>`
-const features=['dental-implants','root-canal-treatment','clear-aligners','pediatric-dentistry','teeth-whitening','smile-makeover','full-mouth-rehabilitation','dental-trauma-management','minor-oral-surgery','wisdom-tooth-extraction']
-const services=`<section id="services" class="wrap section reveal" data-slider><div class="row">${heading('Our services','Explore our <em>treatments</em>')}${controls('treatment')}</div>
-<div class="track">${features.map((k,i)=>`<a class="feature" href="${i===2?'/services/#c3':i===6?'/services/#c1':service(k)}">${photo(t[k][2])}<h3>${i===2?'Clear Aligners & Braces':i===6?categories[1]:t[k][1]}</h3></a>`).join('')}</div><a href="/services/" class="text-link">View all services</a></section>`
+const features=['dental-implants','root-canal-treatment','clear-aligners','pediatric-dentistry']
+const services=`<section id="services" class="wrap section reveal">
+${heading('Our services','Explore our <em>treatments</em>')}
+<div class="featured-care">${features.map(k=>`<a class="feature" href="${service(k)}">${photo(t[k][2])}<h3>${t[k][1]}</h3></a>`).join('')}</div>
+<div class="service-list">${entry.filter(([k])=>!features.includes(k)).map(([k,v])=>`<a href="${service(k)}">${esc(v[1])}${icon('right')}</a>`).join('')}</div>
+</section>`
 page('','Vinayak Dental Care | Family Dentist in Bhiwani, Haryana','Visit Vinayak Dental Care in Bhiwani for family and child dentistry, root canal treatment, implants and clear aligners. Open seven days a week.',hero+services+why+team+
 `<section class="tint"><div class="wrap section reveal" data-slider><div class="row">${heading('Patient reviews','In their <em>own words</em>')}${controls('review')}</div><div class="track">${reviews.map(review).join('')}</div><a class="text-link" href="/reviews/">All patient reviews</a></div></section>`)
 const banner=(label,title,body)=>`<section class="banner"><div class="wrap"><span class="label">${label}</span><h1>${title}</h1><p>${body}</p></div></section>`
@@ -134,7 +136,7 @@ page('contact-us','Book a Dentist Appointment in Bhiwani | Vinayak Dental Care',
 ${mark('phone','Call or message',phone+`<br><a href="${wa}" ${ext}>Chat on WhatsApp</a>`)}
 ${mark('mail','Email us',`<a href="mailto:${c.email}">${c.email}</a>`)}
 ${mark('clock','Clinic hours',hours)}
-${mark('pin','Bhiwani, Haryana, India',`<a href="${c.maps}" ${ext}>Find us on Google Maps</a>`)}
+${mark('pin','Bhiwani, Haryana, India',`${c.street}<br><a href="${c.maps}" ${ext}>Find us on Google Maps</a>`)}
 </section>${appointment}</div><div class="wrap"><iframe title="Vinayak Dental Care on Google Maps" src="https://maps.google.com/maps?q=Vinayak%20dental%20hospital%20bhiwani&amp;t=m&amp;z=17&amp;output=embed" loading="lazy" allowfullscreen></iframe></div>`)
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
 writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+c.url+'/sitemap.xml\n')

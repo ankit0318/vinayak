@@ -37,16 +37,17 @@ if ($('.hero')) {
   const dots = $$('.dots button')
   const images = $$('.hero-art')
   const summaries = $$('.summaries p')
-  const rotation = $('.rotation')
   const slideDuration = 4000
   let current = 0
   let timer
-  let paused = reduced.matches
-  const actions = $('.hero .actions')
+  const hero = $('.hero')
+  let hovering = false
 
   function schedule() {
     clearTimeout(timer)
-    if (paused || document.hidden || actions.contains(document.activeElement) || $('#booking')?.open) return
+    const reading = hovering || hero.querySelector(':focus-visible') || $('.hero .actions').contains(document.activeElement)
+    $('.intro').setAttribute('aria-live', reading || reduced.matches ? 'polite' : 'off')
+    if (reduced.matches || document.hidden || reading || $('#booking')?.open) return
     timer = setTimeout(() => showSlide((current + 1) % slides.length), slideDuration)
   }
   function showSlide(index) {
@@ -66,22 +67,27 @@ if ($('.hero')) {
     }
     schedule()
   }
-  function setPaused(value) {
-    paused = value
-    rotation.classList.toggle('paused', paused)
-    rotation.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow')
-    $('.intro').setAttribute('aria-live', paused ? 'polite' : 'off')
-    schedule()
-  }
   dots.forEach((button, index) => button.onclick = () => showSlide(index))
-  rotation.hidden = false
-  rotation.onclick = () => setPaused(!paused)
-  reduced.addEventListener('change', () => { if (reduced.matches) setPaused(true) })
+  reduced.addEventListener('change', schedule)
   document.addEventListener('visibilitychange', schedule)
-  actions.addEventListener('focusin', schedule)
-  actions.addEventListener('focusout', () => queueMicrotask(schedule))
+  hero.addEventListener('focusin', schedule)
+  hero.addEventListener('focusout', () => queueMicrotask(schedule))
+  // Hold the current slide while someone is choosing a link or a slide.
+  const controls = $('.hero-controls')
+  for (const area of [$('.hero .actions'), controls]) {
+    area.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') {
+        hovering = true
+        schedule()
+      }
+    })
+    area.addEventListener('pointerleave', () => {
+      hovering = false
+      schedule()
+    })
+  }
   $('#booking').addEventListener('close', schedule)
-  setPaused(paused)
+  schedule()
 }
 $$('[data-slider]').forEach(section => {
   const track = $('.track',section)

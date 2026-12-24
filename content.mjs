@@ -1,6 +1,7 @@
 // Approved clinic information and patient education copy.
 export const clinic = {
   name: 'Vinayak Dental Care', url: 'https://vinayakdentalcare.com',
+  street: 'Mini Bypass, Opp. Kadam Hospital',
   phone: '+919729439951', email: 'Contact@Vinayakdentalcare.in',
   maps: 'https://www.google.com/maps/search/?api=1&query=Vinayak+Dental+Hospital+Bhiwani+Haryana',
   reviews: 'https://www.google.com/search?q=Vinayak+Dental+Hospital+Bhiwani+Google+reviews',
