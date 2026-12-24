@@ -1,3 +1,4 @@
+import {clinicPhotos} from './gallery-photos.mjs'
 import {mkdirSync,writeFileSync,existsSync} from 'node:fs'
 import {clinic as c, doctors, biographies, portraitWidths, reviews, categories, gallery, treatments as t, articles} from './content.mjs'
 const icons={
@@ -189,9 +190,26 @@ for(const [k,[i,name,img,intro,details,prep,related]] of entry){
 }
 page('reviews','Patient Reviews | Vinayak Dental Care Bhiwani','Read patient experiences with dental cleaning, root canal treatment and care for tooth pain in Bhiwani at Vinayak Dental Care.',
 banner('Patient reviews','In their <em>own words</em>','Google review excerpts shared by patients of Vinayak Dental Care.')+`<section class="wrap section"><div class="pair quotes">${reviews.map(review).join('')}</div><a class="text-link" href="${c.reviews}" ${ext}>Find our reviews on Google</a></section>`)
-page('gallery','Dental Care Gallery | Vinayak Dental Care Bhiwani','Explore the tools, treatment options and daily care techniques that patients may encounter during a dental visit in Bhiwani.',
-banner('Gallery','A closer look at <em>dental care</em>','These illustrative images introduce dental equipment and treatments. They do not show our actual clinic, staff or patients.')+
-`<div class="wrap section grid gallery">${Object.keys(gallery).slice(0,6).map(k=>`<button aria-label="Enlarge image: ${gallery[k]}">${photo(k)}</button>`).join('')}</div><dialog id="viewer"><button class="close" aria-label="Close">${icon('close')}</button><figure></figure>${controls('image')}</dialog>`)
+const clinicTiles = clinicPhotos.map(([id,caption])=>{
+  const url='/gallery/photos/'+id
+  const thumb=existsSync('dist'+url+'-thumb.webp'), full=existsSync('dist'+url+'.webp')
+  if(thumb!==full) throw Error('Missing gallery image size for '+id)
+  if(!thumb) return ''
+  return `<button type="button" data-full="${url}.webp" aria-label="Enlarge image: ${esc(caption)}"><img loading="lazy" decoding="async" src="${url}-thumb.webp" alt="${esc(caption)}"></button>`
+}).join('')
+const galleryIntro = clinicTiles
+  ? banner('Gallery','Inside <em>Vinayak Dental Care</em>','Meet our dentists and take a look around the clinic in Bhiwani.')
+  : banner('Gallery','A closer look at <em>dental care</em>','These illustrative images introduce dental equipment and treatments. They do not show our actual clinic, staff or patients.')
+const illustrations = ['chair','brushing','tools','aligner','implant','toothbrush']
+page('gallery','Dental Care Gallery | Vinayak Dental Care Bhiwani',clinicTiles
+  ? 'Browse the Vinayak Dental Care gallery for a look at the dentists, reception and treatment rooms in Bhiwani.'
+  : 'Explore the tools, treatment options and daily care techniques that patients may encounter during a dental visit in Bhiwani.',
+  galleryIntro+`<div class="wrap section">
+${clinicTiles ? `<div class="grid gallery clinic-photos">${clinicTiles}</div><h2>Dental care <em>illustrations</em></h2>
+  <p class="gallery-note">These illustrations show dental equipment and techniques.</p>` : ''}
+  <div class="grid gallery">${illustrations.map(k=>`<button aria-label="Enlarge image: ${gallery[k]}">${photo(k)}</button>`).join('')}</div>
+  </div><dialog id="viewer" aria-label="Gallery image"><button class="close" aria-label="Close">${icon('close')}</button><figure aria-live="polite"></figure>${controls('image')}</dialog>
+  <script defer src="/gallery/viewer.js"></script>`)
 page('blog','Dental Health Guides for Families | Vinayak Dental Care','Dental health articles from Bhiwani on caring for children’s teeth, preventing decay, keeping gums healthy and understanding common treatments.',
 banner('The dental blog','Healthy smile <em>guides</em>','Practical answers to common questions about your family’s teeth.')+
 `<div class="wrap section grid articles">${articles.map(([k,title,img,topic],i)=>`<a href="${guide(i)}">${photo(img)}<span class="label">${topic}</span><h2>${title}</h2></a>`).join('')}</div>`)

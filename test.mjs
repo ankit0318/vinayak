@@ -11,6 +11,16 @@ for (const [asset,limit] of [['logo.svg',3072],['favicon.svg',1024]]) {
 }
 for(const url of urls){
  const html=readFileSync('dist'+new URL(url).pathname+'index.html','utf8')
+ if (new URL(url).pathname==='/gallery/') {
+   assert.ok(html.includes('src="/gallery/viewer.js"'))
+   for (const [,full,img] of html.matchAll(/data-full="([^"]+)".*?(<img [^>]+>)/g)) {
+     assert.ok(existsSync('dist'+full),full)
+     assert.ok(img.includes('loading="lazy"') && img.includes(full.replace('.webp','-thumb.webp')))
+     assert.ok(!html.includes('src="'+full+'"'))
+   }
+ } else {
+   assert.doesNotMatch(html,/\/gallery\/(?:photos\/|viewer\.js)/)
+ }
  assert.equal((html.match(/<h1>/g)||[]).length,1,url)
  assert.ok(html.includes('rel="canonical" href="'+url+'"'))
  assert.ok(!html.includes('2025'))
