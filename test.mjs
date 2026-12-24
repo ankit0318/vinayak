@@ -1,6 +1,6 @@
 import {readFileSync, existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
-import {clinic, treatments, doctors, biographies, portraitWidths} from './content.mjs'
+import {clinic, gallery, treatments, doctors, biographies, portraitWidths} from './content.mjs'
 const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set(),descs=new Set(), linked=new Set()
 assert.equal(urls.length,31)
@@ -69,6 +69,20 @@ assert.equal(cards[2][2],'/assets/braces-and-clear-aligners.webp')
 assert.match(serviceGrid,/href="\/services\/">All services<\/a>/)
 const catalog=readFileSync('dist/services/index.html','utf8')
 const serviceList=catalog.split('class="wrap section catalog"')[1].split('</main>')[0]
+for (const id of [
+  'laser-gum-treatment', 'root-canal-treatment', 'wisdom-tooth-extraction',
+  'minor-oral-surgery', 'dental-trauma-management', 'mouth-ulcer-treatment'
+]) {
+  const src='/assets/'+id+'.webp'
+  const detail=readFileSync('dist/services/'+id+'/index.html','utf8')
+  assert.ok(serviceList.includes('href="/services/'+id+'/"><img src="'+src+'"'),id)
+  assert.ok(detail.includes('<img src="'+src+'"'),id)
+  assert.ok(detail.includes('property="og:image" content="'+clinic.url+src+'"'),id)
+  assert.ok(detail.includes('alt="'+gallery[id]+'"') && gallery[id],id)
+  if (id==='root-canal-treatment' || id==='wisdom-tooth-extraction') {
+    assert.ok(cards.some(card=>card[1]==='/services/'+id+'/' && card[2]===src),id)
+  }
+}
 assert.ok(serviceList.includes('<h3>Mouth Ulcer Treatment</h3>'))
 for (const key of Object.keys(treatments)) assert.ok(serviceList.includes(`href="/services/${key}/"`))
 for (const [i,keys] of [[2,['braces','clear-aligners']],[9,['dental-veneers','smile-makeover']]]) {
