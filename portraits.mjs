@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { doctors } from './content.mjs'
+import { doctors, portraitWidths } from './content.mjs'
 
 const files = process.argv.slice(2).map(file => resolve(file))
 if (files.length !== doctors.length || !files.every(existsSync)) {
@@ -11,14 +11,14 @@ if (files.length !== doctors.length || !files.every(existsSync)) {
 }
 const sources = files.map(file => {
   const [width, height] = execFileSync('identify', ['-format', '%w %h', file], {encoding:'utf8'}).split(' ').map(Number)
-  if (width < 960 || Math.abs(width / height - .8) > .01) {
-    throw Error('Expected a 4:5 portrait at least 960 pixels wide. Check ' + file)
+  if (width < portraitWidths.at(-1) || Math.abs(width / height - .8) > .01) {
+    throw Error('Expected a 4:5 portrait at least 768 pixels wide. Check ' + file)
   }
   return file
 })
 for (const [index, source] of sources.entries()) {
   const [, , , slug] = doctors[index]
-  for (const width of [360, 720, 960]) {
+  for (const width of portraitWidths) {
     const dest = 'dist/assets/' + slug + '-' + width + '.webp'
     execFileSync('convert', [source, '-auto-orient', '-colorspace', 'sRGB', '-filter', 'Lanczos',
       '-resize', width + 'x', '-strip', '-quality', '88', '-define', 'webp:method=6',

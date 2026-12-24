@@ -1,6 +1,6 @@
 import {readFileSync, existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
-import {clinic, treatments} from './content.mjs'
+import {clinic, treatments, doctors, portraitWidths} from './content.mjs'
 const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set(),descs=new Set(), linked=new Set()
 assert.equal(urls.length,30)
@@ -46,14 +46,15 @@ for (const file of ['dist/index.html', 'dist/about-us/index.html']) {
   assert.doesNotMatch(team,/work includes root canal treatment/)
   assert.equal((team.match(/class="doctor"/g)||[]).length,2)
   const portraits = [...team.matchAll(/<img [^>]+>/g)]
-  if (portraits.length) {
-    assert.equal(portraits.length,2)
-    for (const [img] of portraits) {
-      assert.match(img,/loading="lazy"/)
-      const versions = img.match(/srcset="([^"]+)"/)[1].split(', ')
-      assert.equal(versions.length,3)
-      for (const version of versions) assert.ok(existsSync('dist'+version.split(' ')[0]))
-    }
+  assert.equal(portraits.length, doctors.length)
+  for (const [index, [img]] of portraits.entries()) {
+    const [name, , , slug] = doctors[index]
+    assert.ok(img.includes(`alt="${name}"`))
+    assert.ok(img.includes(`src="/assets/${slug}-768.webp"`))
+    assert.match(img,/loading="lazy"/)
+    const versions = img.match(/srcset="([^"]+)"/)[1].split(', ')
+    assert.deepEqual(versions, portraitWidths.map(w => `/assets/${slug}-${w}.webp ${w}w`))
+    for (const version of versions) assert.ok(existsSync('dist'+version.split(' ')[0]))
   }
 }
 console.log('Passed: homepage and About Us team sections.')

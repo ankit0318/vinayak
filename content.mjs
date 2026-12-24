@@ -7,6 +7,7 @@ export const clinic = {
   reviews: 'https://www.google.com/search?q=Vinayak+Dental+Hospital+Bhiwani+Google+reviews',
   ga4: '', searchConsole: ''
 }
+export const portraitWidths = [384, 576, 768]
 export const doctors = [
   ['Dr. Rahul Vashisth','Founder & Dentist','RV','dr-rahul-vashisth'],
   ['Dr. Himani Kaushik','Dentist','HK','dr-himani-kaushik']

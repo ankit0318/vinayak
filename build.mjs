@@ -1,5 +1,5 @@
 import {mkdirSync,writeFileSync,existsSync} from 'node:fs'
-import {clinic as c, doctors, reviews, categories, gallery, treatments as t, articles} from './content.mjs'
+import {clinic as c, doctors, portraitWidths, reviews, categories, gallery, treatments as t, articles} from './content.mjs'
 const icons={
  pin:'<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
  clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5v6l4 2"/>',
@@ -67,15 +67,14 @@ ${contact?'':`<dialog id="booking" aria-labelledby="booking-title"><button class
 <a class="whatsapp" href="${wa}" aria-label="Chat with Vinayak Dental Care on WhatsApp" ${ext}>${icon('wa')}</a>
 </body></html>`)
 }
-const portraitWidths = [360,720,960]
 const portraitsReady = doctors.every(([, , , slug]) =>
   portraitWidths.every(w => existsSync(`dist/assets/${slug}-${w}.webp`)))
 const doctorCard = ([name, role, initials, slug]) => {
   const srcset = portraitWidths.map(w => `/assets/${slug}-${w}.webp ${w}w`).join(', ')
   const portrait = portraitsReady
-    ? `<img src="/assets/${slug}-720.webp" srcset="${srcset}"
+    ? `<img src="/assets/${slug}-768.webp" srcset="${srcset}"
         sizes="(max-width: 510px) min(89vw, 384px), (max-width: 900px) 42vw, 384px"
-        width="720" height="900" loading="lazy" decoding="async" alt="${name}">`
+        width="768" height="960" loading="lazy" decoding="async" alt="${name}">`
     : `<span aria-hidden="true">${initials}</span>`
   return `<article class="doctor">${portrait}<div><h3>${name}</h3><p>${esc(role)}</p></div></article>`
 }
