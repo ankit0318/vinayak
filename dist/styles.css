@@ -101,7 +101,8 @@ nav [aria-current]:after{content:'';position:absolute;bottom:3px;left:0;width:10
 .track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .track::-webkit-scrollbar{display:none}
 .track>*{scroll-snap-align:start}
-.featured-care{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 22px}
+.featured-care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+@media(min-width:901px){.featured-care>.feature:nth-child(4n+1):nth-last-child(2){grid-column-start:2}}
 .all-services{margin-top:36px;text-align:center}
 .all-services .btn{color:var(--blue);border-color:var(--blue);min-width:172px}
 .all-services .btn:hover{background:var(--pale)}
